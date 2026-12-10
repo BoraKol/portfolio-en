@@ -35,6 +35,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Bora Kol",
+        "image": "https://dev.borakol.com/images/bora-kol.jpg",
         "url": "https://dev.borakol.com/",
         "email": "mailto:borakol07@gmail.com",
         "jobTitle": "AI Solutions Engineer & AI Product Engineer",
@@ -281,28 +282,17 @@
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 11px;
             text-decoration: none;
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: -0.02em;
+            font-size: 1.2rem;
+            letter-spacing: -0.03em;
             color: var(--text);
+            transition: color 0.2s ease;
         }
 
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(135deg, var(--accent), #2563EB);
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: -0.04em;
-            box-shadow: 0 4px 14px var(--accent-glow);
+        .brand:hover {
+            color: var(--accent);
         }
 
         .nav-links {
@@ -576,56 +566,67 @@
             font-size: 0.92rem;
         }
 
-        /* Hero Right: Architectural Snapshot Card */
-        .snapshot-card {
+        /* Hero Right: Portrait & Quick Proof Card */
+        .profile-card {
+            width: 100%;
+            max-width: 365px;
+            justify-self: end;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 26px;
+            overflow: hidden;
             box-shadow: var(--card-shadow);
             position: relative;
+        }
+
+        .profile-photo-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.06;
+            background: #141519;
             overflow: hidden;
         }
 
-        .snapshot-card::before {
+        .profile-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 14%;
+            display: block;
+        }
+
+        .profile-photo-wrap::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 24px;
-            right: 24px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), var(--emerald), transparent);
-            opacity: 0.7;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 56%, rgba(9, 10, 15, 0.88) 100%);
+            pointer-events: none;
         }
 
-        .snapshot-head {
+        .profile-caption {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 16px;
+            z-index: 2;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            padding-bottom: 18px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border);
+            gap: 12px;
         }
 
-        .snapshot-role-label {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .snapshot-company {
+        .profile-caption-name {
             font-family: var(--font-display);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
-            color: var(--text);
+            color: #F4F6FB;
+            line-height: 1.2;
         }
 
-        .snapshot-role {
-            font-size: 0.82rem;
-            color: var(--text-muted);
+        .profile-caption-role {
+            font-size: 0.78rem;
+            color: #CBD2E1;
+            margin-top: 2px;
         }
 
         .current-badge {
@@ -639,58 +640,43 @@
             white-space: nowrap;
         }
 
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+        .profile-caption .current-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6EE7B7;
+            border: 1px solid rgba(110, 231, 183, 0.3);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
 
-        .stat-box {
-            background: var(--bg-subtle);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 16px;
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border);
+        }
+
+        .profile-stat {
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .profile-stat + .profile-stat {
+            border-left: 1px solid var(--border);
         }
 
         .stat-num {
             font-family: var(--font-display);
-            font-size: 1.6rem;
+            font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
             color: var(--text);
             line-height: 1.15;
         }
 
         .stat-label {
-            font-size: 0.76rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
             color: var(--text-muted);
             margin-top: 3px;
-        }
-
-        .snapshot-focus-title {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .snapshot-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .mini-tag {
-            padding: 5px 10px;
-            border-radius: 8px;
-            background: var(--tag-bg);
-            border: 1px solid var(--tag-border);
-            font-family: var(--font-mono);
-            font-size: 0.73rem;
-            color: var(--text-secondary);
         }
 
         /* ==================== SECTIONS ==================== */
@@ -1427,6 +1413,11 @@
                 gap: 36px;
             }
 
+            .profile-card {
+                justify-self: center;
+                max-width: 340px;
+            }
+
             .project-grid,
             .project-grid[data-active-filter="web"] {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1543,10 +1534,7 @@
     <header id="site-header">
         <div class="container">
             <nav class="nav-bar" aria-label="Primary navigation">
-                <a href="#top" class="brand" aria-label="Bora Kol — Home">
-                    <span class="brand-mark" aria-hidden="true">BK</span>
-                    <span>Bora Kol</span>
-                </a>
+                <a href="#top" class="brand" aria-label="Bora Kol — Home">Bora Kol</a>
 
                 <div class="nav-links" id="desktop-nav">
                     <a href="#work">Projects</a>
@@ -1611,42 +1599,31 @@
                         </div>
                     </div>
 
-                    <aside class="snapshot-card reveal" style="transition-delay: 0.15s" aria-label="Engineer profile snapshot">
-                        <div class="snapshot-head">
-                            <div>
-                                <div class="snapshot-role-label">Currently Building At</div>
-                                <div class="snapshot-company">Collegecornerstone</div>
-                                <div class="snapshot-role">AI Solutions Engineer &amp; Project Coordinator</div>
+                    <aside class="profile-card reveal" style="transition-delay: 0.15s" aria-label="Bora Kol profile portrait">
+                        <div class="profile-photo-wrap">
+                            <img src="images/bora-kol.jpg" alt="Portrait of Bora Kol, AI Solutions and Product Engineer" width="764" height="1024" fetchpriority="high" decoding="async">
+                            <div class="profile-caption">
+                                <div>
+                                    <div class="profile-caption-name">Collegecornerstone</div>
+                                    <div class="profile-caption-role">AI Solutions Engineer</div>
+                                </div>
+                                <span class="current-badge">Active</span>
                             </div>
-                            <span class="current-badge">Active</span>
                         </div>
 
-                        <div class="stat-grid">
-                            <div class="stat-box">
+                        <div class="profile-stats">
+                            <div class="profile-stat">
                                 <div class="stat-num">7</div>
-                                <div class="stat-label">Live Deployed Apps</div>
+                                <div class="stat-label">Live Apps</div>
                             </div>
-                            <div class="stat-box">
+                            <div class="profile-stat">
                                 <div class="stat-num">4</div>
-                                <div class="stat-label">Full-Stack AI SaaS</div>
+                                <div class="stat-label">AI SaaS</div>
                             </div>
-                            <div class="stat-box">
-                                <div class="stat-num">150h+</div>
-                                <div class="stat-label">LLM &amp; ML Workshops</div>
+                            <div class="profile-stat">
+                                <div class="stat-num">TR·EN</div>
+                                <div class="stat-label">Bilingual</div>
                             </div>
-                            <div class="stat-box">
-                                <div class="stat-num">TR / EN</div>
-                                <div class="stat-label">Bilingual Delivery</div>
-                            </div>
-                        </div>
-
-                        <div class="snapshot-focus-title">Core Focus</div>
-                        <div class="snapshot-tags">
-                            <span class="mini-tag">LLMs &amp; RAG</span>
-                            <span class="mini-tag">React &amp; TypeScript</span>
-                            <span class="mini-tag">Gemini API</span>
-                            <span class="mini-tag">Python &amp; FastAPI</span>
-                            <span class="mini-tag">Firebase</span>
                         </div>
                     </aside>
                 </div>
