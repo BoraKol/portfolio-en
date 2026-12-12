@@ -328,6 +328,41 @@
             gap: 10px;
         }
 
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            gap: 2px;
+        }
+
+        .lang-opt {
+            height: 100%;
+            padding: 0 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .lang-opt:hover {
+            color: var(--text);
+        }
+
+        .lang-opt.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
         .icon-btn {
             width: 40px;
             height: 40px;
@@ -1532,7 +1567,7 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="page-backdrop" aria-hidden="true"></div>
     <button class="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
@@ -1544,18 +1579,22 @@
                 <a href="#top" class="brand" aria-label="Bora Kol — Home">Bora Kol</a>
 
                 <div class="nav-links" id="desktop-nav">
-                    <a href="#work">Projects</a>
-                    <a href="#about">Experience</a>
-                    <a href="#education">Education</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#work" data-i18n="nav.projects">Projects</a>
+                    <a href="#about" data-i18n="nav.experience">Experience</a>
+                    <a href="#education" data-i18n="nav.education">Education</a>
+                    <a href="#contact" data-i18n="nav.contact">Contact</a>
                 </div>
 
                 <div class="nav-actions">
+                    <div class="lang-switch" role="group" aria-label="Language switcher">
+                        <button type="button" class="lang-opt active" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-opt" data-lang="tr" aria-pressed="false">TR</button>
+                    </div>
                     <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light / dark theme">
                         <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
                         <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
                     </button>
-                    <a href="#contact" class="nav-cta">Get in Touch</a>
+                    <a href="#contact" class="nav-cta" data-i18n="nav.cta">Get in Touch</a>
                     <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
                         <i class="fas fa-bars" aria-hidden="true"></i>
                     </button>
@@ -1564,11 +1603,11 @@
         </div>
 
         <div class="mobile-drawer" id="mobile-drawer">
-            <a href="#work">Projects</a>
-            <a href="#about">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="#contact" class="drawer-cta">Get in Touch</a>
+            <a href="#work" data-i18n="nav.projects">Projects</a>
+            <a href="#about" data-i18n="nav.experience">Experience</a>
+            <a href="#education" data-i18n="nav.education">Education</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+            <a href="#contact" class="drawer-cta" data-i18n="nav.cta">Get in Touch</a>
         </div>
     </header>
 
@@ -1580,21 +1619,21 @@
                     <div>
                         <div class="status-pill reveal">
                             <span class="status-dot" aria-hidden="true"></span>
-                            AI Solutions &amp; Product Engineer · Remote
+                            <span data-i18n="hero.status">AI Solutions &amp; Product Engineer · Remote</span>
                         </div>
 
-                        <h1 class="reveal" style="transition-delay: 0.06s">
+                        <h1 class="reveal" style="transition-delay: 0.06s" data-i18n-html="hero.title">
                             Architecting the<br><span class="accent-word">Intelligent Future.</span>
                         </h1>
 
-                        <p class="hero-desc reveal" style="transition-delay: 0.12s">
+                        <p class="hero-desc reveal" style="transition-delay: 0.12s" data-i18n-html="hero.desc">
                             Passionate AI Engineer and Product Developer specializing in Large Language Models (LLMs) and AI-driven systems.
                             Currently an engineer at <strong>Collegecornerstone</strong>, focused on transforming complex data into scalable, conversational intelligence.
                         </p>
 
                         <div class="hero-actions reveal" style="transition-delay: 0.18s">
-                            <a href="#work" class="btn btn-primary">Explore Projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
-                            <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope" aria-hidden="true"></i> Contact Me</a>
+                            <a href="#work" class="btn btn-primary"><span data-i18n="hero.ctaProjects">Explore Projects</span> <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                            <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope" aria-hidden="true"></i> <span data-i18n="hero.ctaContact">Contact Me</span></a>
                         </div>
 
                         <div class="social-strip reveal" style="transition-delay: 0.24s">
@@ -1602,7 +1641,7 @@
                             <a href="https://www.linkedin.com/in/borakol/" class="social-chip" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
                             <a href="https://www.kaggle.com/borakol1" class="social-chip" target="_blank" rel="noopener noreferrer"><i class="fab fa-kaggle"></i> Kaggle</a>
                             <a href="https://huggingface.co/borakol" class="social-chip" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> HuggingFace</a>
-                            <a href="mailto:borakol07@gmail.com" class="social-chip"><i class="fas fa-envelope"></i> Email</a>
+                            <a href="mailto:borakol07@gmail.com" class="social-chip"><i class="fas fa-envelope"></i> <span data-i18n="hero.email">Email</span></a>
                         </div>
                     </div>
 
@@ -1612,7 +1651,7 @@
                             <div class="profile-caption">
                                 <div>
                                     <div class="profile-caption-name">Collegecornerstone</div>
-                                    <div class="profile-caption-role">AI Solutions Engineer</div>
+                                    <div class="profile-caption-role" data-i18n="profile.role">AI Solutions Engineer</div>
                                 </div>
                             </div>
                         </div>
@@ -1620,15 +1659,15 @@
                         <div class="profile-stats">
                             <div class="profile-stat">
                                 <div class="stat-num">8</div>
-                                <div class="stat-label">Live Apps</div>
+                                <div class="stat-label" data-i18n="stat.liveApps">Live Apps</div>
                             </div>
                             <div class="profile-stat">
                                 <div class="stat-num">5</div>
-                                <div class="stat-label">AI SaaS</div>
+                                <div class="stat-label" data-i18n="stat.aiSaas">AI SaaS</div>
                             </div>
                             <div class="profile-stat">
                                 <div class="stat-num">TR·EN</div>
-                                <div class="stat-label">Bilingual</div>
+                                <div class="stat-label" data-i18n="stat.bilingual">Bilingual</div>
                             </div>
                         </div>
                     </aside>
@@ -1641,15 +1680,15 @@
             <div class="container">
                 <div class="section-header reveal">
                     <div>
-                        <div class="section-eyebrow">01 / Selected Work</div>
-                        <h2 class="section-title">Shipped Products &amp; AI Tools</h2>
-                        <p class="section-subtitle">Production web applications with live demos — combining AI-assisted workflows, deterministic guardrails, and clean user experiences.</p>
+                        <div class="section-eyebrow" data-i18n="work.eyebrow">01 / Selected Work</div>
+                        <h2 class="section-title" data-i18n="work.title">Shipped Products &amp; AI Tools</h2>
+                        <p class="section-subtitle" data-i18n="work.subtitle">Production web applications with live demos — combining AI-assisted workflows, deterministic guardrails, and clean user experiences.</p>
                     </div>
 
                     <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">8</span></button>
-                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Full-Stack Web <span class="count">5</span></button>
-                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Data <span class="count">3</span></button>
+                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all"><span data-i18n="filter.all">All</span> <span class="count">8</span></button>
+                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web"><span data-i18n="filter.web">Full-Stack Web</span> <span class="count">5</span></button>
+                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai"><span data-i18n="filter.ai">AI &amp; Data</span> <span class="count">3</span></button>
                     </div>
                 </div>
 
@@ -1659,16 +1698,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://session-helper.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Session Helper">
                                 <img src="images/session-helper-ss.jpg" alt="Session Helper — privacy-first clinic scheduling platform and AI booking concierge" width="1024" height="432" fetchpriority="high" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Featured · B2B Micro-SaaS</span>
+                                <span class="project-kind" data-i18n="p1.kind">Featured · B2B Micro-SaaS</span>
                                 <span class="project-index">01</span>
                             </div>
                             <h3>Session Helper</h3>
@@ -1678,10 +1717,10 @@
                                 <span class="tag">PostgreSQL</span>
                                 <span class="tag">Gemini AI</span>
                             </div>
-                            <p class="project-desc">Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.</p>
+                            <p class="project-desc" data-i18n="p1.desc">Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/session-helper" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://session-helper.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/session-helper" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://session-helper.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1691,16 +1730,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://reflu-rehberi-nu.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of ReflüRehber">
                                 <img src="images/reflu-rehberi-ss.jpg" alt="ReflüRehber — GERD &amp; LPR Personal Tracking Guide interface" width="1024" height="484" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">HealthTech SaaS</span>
+                                <span class="project-kind" data-i18n="p2.kind">HealthTech SaaS</span>
                                 <span class="project-index">02</span>
                             </div>
                             <h3>ReflüRehber</h3>
@@ -1710,10 +1749,10 @@
                                 <span class="tag">Firebase</span>
                                 <span class="tag">HealthTech</span>
                             </div>
-                            <p class="project-desc">Personal GERD &amp; silent reflux (LPR) journal for discovering triggers with transparent, hallucination-free tracking and a 3-hour meal-to-sleep shield.</p>
+                            <p class="project-desc" data-i18n="p2.desc">Personal GERD &amp; silent reflux (LPR) journal for discovering triggers with transparent, hallucination-free tracking and a 3-hour meal-to-sleep shield.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/reflu-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://reflu-rehberi-nu.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/reflu-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://reflu-rehberi-nu.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1723,29 +1762,29 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://guzellik-studyo-asistani.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Beauty Studio Assistant">
                                 <img src="images/guzellik-merkezi-studyo-ss.jpg" alt="Beauty Studio Assistant studio management dashboard" width="1024" height="560" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">B2B Micro-SaaS</span>
+                                <span class="project-kind" data-i18n="p3.kind">B2B Micro-SaaS</span>
                                 <span class="project-index">03</span>
                             </div>
-                            <h3>Beauty Studio Assistant</h3>
+                            <h3 data-i18n="p3.title">Beauty Studio Assistant</h3>
                             <div class="project-tags">
                                 <span class="tag">React</span>
                                 <span class="tag">TypeScript</span>
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc">All-in-one beauty studio panel with AI-assisted treatment logging, recall radar, drag-and-drop scheduling, and an Instagram Bio calculator.</p>
+                            <p class="project-desc" data-i18n="p3.desc">All-in-one beauty studio panel with AI-assisted treatment logging, recall radar, drag-and-drop scheduling, and an Instagram Bio calculator.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/guzellik-studyo-asistani" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://guzellik-studyo-asistani.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/guzellik-studyo-asistani" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://guzellik-studyo-asistani.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1755,16 +1794,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://oto-rehberi.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of OtoKarne">
                                 <img src="images/oto-karne-ss.jpg" alt="OtoKarne 3D vehicle maintenance logbook interface" width="1024" height="510" loading="lazy" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Automotive · 3D Web</span>
+                                <span class="project-kind" data-i18n="p4.kind">Automotive · 3D Web</span>
                                 <span class="project-index">04</span>
                             </div>
                             <h3>OtoKarne</h3>
@@ -1774,10 +1813,10 @@
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc">Digital vehicle logbook turning service notes into structured maintenance records, smart service forecasts, inspection reminders, and one-click A4 PDF reports.</p>
+                            <p class="project-desc" data-i18n="p4.desc">Digital vehicle logbook turning service notes into structured maintenance records, smart service forecasts, inspection reminders, and one-click A4 PDF reports.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/oto-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://oto-rehberi.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/oto-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://oto-rehberi.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1787,16 +1826,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://rota-karton.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of RotaKarton">
                                 <img src="images/rota-karton-ss.jpg" alt="RotaKarton travel itinerary and Leaflet map interface" width="1024" height="508" loading="lazy" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Travel · Mapping</span>
+                                <span class="project-kind" data-i18n="p5.kind">Travel · Mapping</span>
                                 <span class="project-index">05</span>
                             </div>
                             <h3>RotaKarton</h3>
@@ -1806,10 +1845,10 @@
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc">Interactive travel planner featuring day-by-day itineraries, Leaflet map visualization, live weather forecasts, budget tracking, dynamic packing lists, and A4 PDF trip cards.</p>
+                            <p class="project-desc" data-i18n="p5.desc">Interactive travel planner featuring day-by-day itineraries, Leaflet map visualization, live weather forecasts, budget tracking, dynamic packing lists, and A4 PDF trip cards.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/rota-karton" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://rota-karton.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/rota-karton" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://rota-karton.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1819,29 +1858,29 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://kariyer-mentoru-ai.streamlit.app" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Career Mentor AI">
                                 <img src="images/kariyer-mentoru-ai-ss.png" alt="Career Mentor AI RAG assistant interface" width="1231" height="810" loading="lazy" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">LLM · RAG System</span>
+                                <span class="project-kind" data-i18n="p6.kind">LLM · RAG System</span>
                                 <span class="project-index">06</span>
                             </div>
-                            <h3>Career Mentor AI</h3>
+                            <h3 data-i18n="p6.title">Career Mentor AI</h3>
                             <div class="project-tags">
                                 <span class="tag">LLM</span>
                                 <span class="tag">RAG</span>
                                 <span class="tag">FastAPI</span>
                                 <span class="tag">Docker</span>
                             </div>
-                            <p class="project-desc">Intelligent career advisory system utilizing vector search and RAG architecture.</p>
+                            <p class="project-desc" data-i18n="p6.desc">Intelligent career advisory system utilizing vector search and RAG architecture.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/kariyer_mentoru_ai" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://kariyer-mentoru-ai.streamlit.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/kariyer_mentoru_ai" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://kariyer-mentoru-ai.streamlit.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1851,16 +1890,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://finance-flow.streamlit.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Budget Tracker">
                                 <img src="images/budget-tracker-ss.png" alt="Budget Tracker personal finance dashboard" width="1024" height="497" loading="lazy" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Personal Finance</span>
+                                <span class="project-kind" data-i18n="p7.kind">Personal Finance</span>
                                 <span class="project-index">07</span>
                             </div>
                             <h3>Budget Tracker</h3>
@@ -1869,10 +1908,10 @@
                                 <span class="tag">Python</span>
                                 <span class="tag">Data Analysis</span>
                             </div>
-                            <p class="project-desc">An automated budget tracking and financial management system.</p>
+                            <p class="project-desc" data-i18n="p7.desc">An automated budget tracking and financial management system.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/Budget-Tracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://finance-flow.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/Budget-Tracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://finance-flow.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1882,16 +1921,16 @@
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                                <span class="live-pill">LIVE</span>
+                                <span class="live-pill" data-i18n="badge.live">LIVE</span>
                             </div>
                             <a href="https://iron-insight.streamlit.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Iron Insight">
                                 <img src="images/iron-insight-ss.png" alt="Iron Insight personal lifting analytics app" width="1024" height="425" loading="lazy" decoding="async">
-                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                                <span class="shot-overlay"><span><span data-i18n="btn.openDemo">Open Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Fitness Analytics</span>
+                                <span class="project-kind" data-i18n="p8.kind">Fitness Analytics</span>
                                 <span class="project-index">08</span>
                             </div>
                             <h3>Iron Insight</h3>
@@ -1900,10 +1939,10 @@
                                 <span class="tag">Data Viz</span>
                                 <span class="tag">Analytics</span>
                             </div>
-                            <p class="project-desc">Personal lifting analytics app for workout logging, progress tracking, personal records, and 1RM estimation.</p>
+                            <p class="project-desc" data-i18n="p8.desc">Personal lifting analytics app for workout logging, progress tracking, personal records, and 1RM estimation.</p>
                             <div class="project-links">
-                                <a href="https://github.com/BoraKol/Iron-Insight" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                                <a href="https://iron-insight.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/BoraKol/Iron-Insight" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                                <a href="https://iron-insight.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                         </div>
                     </article>
@@ -1916,9 +1955,9 @@
             <div class="container">
                 <div class="section-header reveal">
                     <div>
-                        <div class="section-eyebrow">02 / Background</div>
-                        <h2 class="section-title">Experience &amp; Technical Stack</h2>
-                        <p class="section-subtitle">Focusing on the convergence of Machine Learning, LLM Applications, and end-to-end Software Engineering.</p>
+                        <div class="section-eyebrow" data-i18n="about.eyebrow">02 / Background</div>
+                        <h2 class="section-title" data-i18n="about.title">Experience &amp; Technical Stack</h2>
+                        <p class="section-subtitle" data-i18n="about.subtitle">Focusing on the convergence of Machine Learning, LLM Applications, and end-to-end Software Engineering.</p>
                     </div>
                 </div>
 
@@ -1927,12 +1966,12 @@
                     <div class="timeline reveal">
                         <article class="timeline-card timeline-card--current">
                             <div class="timeline-top">
-                                <span class="timeline-date">01/2026 — Present</span>
-                                <span class="current-badge">Current Role</span>
+                                <span class="timeline-date" data-i18n="exp1.date">01/2026 — Present</span>
+                                <span class="current-badge" data-i18n="exp1.badge">Current Role</span>
                             </div>
-                            <h3 class="timeline-company">Collegecornerstone (Remote)</h3>
-                            <div class="timeline-role">AI Solutions Engineer &amp; Project Coordinator</div>
-                            <p class="timeline-desc">
+                            <h3 class="timeline-company" data-i18n="exp1.company">Collegecornerstone (Remote)</h3>
+                            <div class="timeline-role" data-i18n="exp1.role">AI Solutions Engineer &amp; Project Coordinator</div>
+                            <p class="timeline-desc" data-i18n="exp1.desc">
                                 Leading the end-to-end development of AI-driven prototypes using Angular and Node.js.
                                 Architecting scalable systems and integrating AI solutions to drive commercial value.
                             </p>
@@ -1943,17 +1982,17 @@
                                 <span class="timeline-date">08/2023 — 09/2023</span>
                             </div>
                             <h3 class="timeline-company">Softalya Software</h3>
-                            <div class="timeline-role">Software Intern</div>
-                            <p class="timeline-desc">Full-stack development with Redux architecture.</p>
+                            <div class="timeline-role" data-i18n="exp2.role">Software Intern</div>
+                            <p class="timeline-desc" data-i18n="exp2.desc">Full-stack development with Redux architecture.</p>
                         </article>
 
                         <article class="timeline-card">
                             <div class="timeline-top">
                                 <span class="timeline-date">08/2022 — 09/2022</span>
                             </div>
-                            <h3 class="timeline-company">SDU IT Department</h3>
-                            <div class="timeline-role">Intern</div>
-                            <p class="timeline-desc">CRUD operations with C# ASP.NET MVC.</p>
+                            <h3 class="timeline-company" data-i18n="exp3.company">SDU IT Department</h3>
+                            <div class="timeline-role" data-i18n="exp3.role">Intern</div>
+                            <p class="timeline-desc" data-i18n="exp3.desc">CRUD operations with C# ASP.NET MVC.</p>
                         </article>
                     </div>
 
@@ -1962,7 +2001,7 @@
                         <div class="stack-card">
                             <div class="stack-card-head">
                                 <span class="stack-icon" aria-hidden="true"><i class="fas fa-brain"></i></span>
-                                <h3>AI &amp; LLM Systems</h3>
+                                <h3 data-i18n="stack1.title">AI &amp; LLM Systems</h3>
                             </div>
                             <div class="pill-list">
                                 <span class="skill-pill"><i class="fas fa-brain"></i> AI Product Development</span>
@@ -1975,7 +2014,7 @@
                         <div class="stack-card">
                             <div class="stack-card-head">
                                 <span class="stack-icon" aria-hidden="true"><i class="fas fa-microchip"></i></span>
-                                <h3>Data &amp; Machine Learning</h3>
+                                <h3 data-i18n="stack2.title">Data &amp; Machine Learning</h3>
                             </div>
                             <div class="pill-list">
                                 <span class="skill-pill"><i class="fab fa-python"></i> Python / SQL</span>
@@ -1987,7 +2026,7 @@
                         <div class="stack-card">
                             <div class="stack-card-head">
                                 <span class="stack-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
-                                <h3>Engineering &amp; Deployment</h3>
+                                <h3 data-i18n="stack3.title">Engineering &amp; Deployment</h3>
                             </div>
                             <div class="pill-list">
                                 <span class="skill-pill"><i class="fas fa-plug"></i> API Integration</span>
@@ -2006,8 +2045,8 @@
             <div class="container">
                 <div class="section-header reveal">
                     <div>
-                        <div class="section-eyebrow">03 / Credentials</div>
-                        <h2 class="section-title">Education &amp; Certifications</h2>
+                        <div class="section-eyebrow" data-i18n="edu.eyebrow">03 / Credentials</div>
+                        <h2 class="section-title" data-i18n="edu.title">Education &amp; Certifications</h2>
                     </div>
                 </div>
 
@@ -2018,8 +2057,8 @@
                             <div class="timeline-top">
                                 <span class="timeline-date">2019 — 2024</span>
                             </div>
-                            <h3 class="timeline-company">Suleyman Demirel University</h3>
-                            <div class="timeline-role">Computer Engineering · Bachelor's Degree</div>
+                            <h3 class="timeline-company" data-i18n="edu1.school">Suleyman Demirel University</h3>
+                            <div class="timeline-role" data-i18n="edu1.degree">Computer Engineering · Bachelor's Degree</div>
                         </article>
 
                         <article class="timeline-card">
@@ -2027,15 +2066,15 @@
                                 <span class="timeline-date">11/2025 — 01/2026</span>
                             </div>
                             <h3 class="timeline-company">Europe Coding School</h3>
-                            <div class="timeline-role">Artificial Intelligence Expertise Training</div>
+                            <div class="timeline-role" data-i18n="edu2.degree">Artificial Intelligence Expertise Training</div>
                         </article>
 
                         <article class="timeline-card">
                             <div class="timeline-top">
-                                <span class="timeline-date">Intensive Workshops</span>
+                                <span class="timeline-date" data-i18n="edu3.date">Intensive Workshops</span>
                             </div>
-                            <h3 class="timeline-company">BTK Academy</h3>
-                            <div class="timeline-role">LLM App Development (80h) · ML with Python (70h)</div>
+                            <h3 class="timeline-company" data-i18n="edu3.school">BTK Academy</h3>
+                            <div class="timeline-role" data-i18n="edu3.degree">LLM App Development (80h) · ML with Python (70h)</div>
                         </article>
                     </div>
 
@@ -2043,23 +2082,23 @@
                     <div class="reveal" style="transition-delay: 0.1s">
                         <div class="cert-list">
                             <div class="cert-item">
-                                <span class="cert-name">Data Science &amp; Analytics</span>
+                                <span class="cert-name" data-i18n="cert1">Data Science &amp; Analytics</span>
                                 <span class="cert-issuer">IBM</span>
                             </div>
                             <div class="cert-item">
-                                <span class="cert-name">Data Visualization with Python</span>
+                                <span class="cert-name" data-i18n="cert2">Data Visualization with Python</span>
                                 <span class="cert-issuer">IBM</span>
                             </div>
                             <div class="cert-item">
-                                <span class="cert-name">RAG-Based Chatbot Training</span>
+                                <span class="cert-name" data-i18n="cert3">RAG-Based Chatbot Training</span>
                                 <span class="cert-issuer">BTK</span>
                             </div>
                             <div class="cert-item">
-                                <span class="cert-name">Personalized Assistants &amp; LLMs</span>
+                                <span class="cert-name" data-i18n="cert4">Personalized Assistants &amp; LLMs</span>
                                 <span class="cert-issuer">BTK</span>
                             </div>
                             <div class="cert-item">
-                                <span class="cert-name">NLP Fundamentals</span>
+                                <span class="cert-name" data-i18n="cert5">NLP Fundamentals</span>
                                 <span class="cert-issuer">BTK</span>
                             </div>
                         </div>
@@ -2067,15 +2106,15 @@
                         <div class="lang-card" aria-label="Spoken languages">
                             <div>
                                 <div class="lang-item-label">
-                                    <strong>Turkish</strong>
-                                    <span>Native</span>
+                                    <strong data-i18n="lang.tr">Turkish</strong>
+                                    <span data-i18n="lang.trLevel">Native</span>
                                 </div>
                                 <div class="lang-bar"><span style="width: 100%"></span></div>
                             </div>
                             <div>
                                 <div class="lang-item-label">
-                                    <strong>English</strong>
-                                    <span>Advanced</span>
+                                    <strong data-i18n="lang.en">English</strong>
+                                    <span data-i18n="lang.enLevel">Advanced</span>
                                 </div>
                                 <div class="lang-bar"><span style="width: 90%"></span></div>
                             </div>
@@ -2090,14 +2129,14 @@
     <footer id="contact">
         <div class="container">
             <div class="cta-panel reveal">
-                <div class="section-eyebrow">04 / Contact</div>
-                <h2 class="cta-title">Ready to build<br>something <span>intelligent?</span></h2>
+                <div class="section-eyebrow" data-i18n="contact.eyebrow">04 / Contact</div>
+                <h2 class="cta-title" data-i18n-html="contact.title">Ready to build<br>something <span>intelligent?</span></h2>
                 <a href="mailto:borakol07@gmail.com" class="cta-email">borakol07@gmail.com</a>
 
                 <div class="contact-actions">
-                    <a href="mailto:borakol07@gmail.com" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send an Email</a>
+                    <a href="mailto:borakol07@gmail.com" class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span data-i18n="contact.send">Send an Email</span></a>
                     <button type="button" class="btn btn-secondary copy-email" data-email="borakol07@gmail.com">
-                        <i class="far fa-copy" aria-hidden="true"></i> <span>Copy Address</span>
+                        <i class="far fa-copy" aria-hidden="true"></i> <span data-i18n="contact.copy">Copy Address</span>
                     </button>
                     <a href="https://www.linkedin.com/in/borakol/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
                     <a href="https://github.com/BoraKol" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
@@ -2105,8 +2144,8 @@
             </div>
 
             <div class="footer-bottom">
-                <span>&copy; <span id="year">2026</span> Bora Kol · AI Solutions &amp; Product Engineer</span>
-                <span>Built for speed, clarity, and shippable products.</span>
+                <span>&copy; <span id="year">2026</span> <span data-i18n="footer.role">Bora Kol · AI Solutions &amp; Product Engineer</span></span>
+                <span data-i18n="footer.note">Built for speed, clarity, and shippable products.</span>
             </div>
         </div>
     </footer>
@@ -2118,15 +2157,256 @@
             const backToTop = document.querySelector('.back-to-top');
             const progressBar = document.querySelector('.scroll-progress');
 
-            // 1. Theme Toggle (persisted + accessible)
+            // 0. Bilingual EN / TR i18n Engine
+            const translations = {
+                en: {
+                    pageTitle: 'Bora Kol — AI Solutions & Product Engineer',
+                    skip: 'Skip to content',
+                    'nav.projects': 'Projects',
+                    'nav.experience': 'Experience',
+                    'nav.education': 'Education',
+                    'nav.contact': 'Contact',
+                    'nav.cta': 'Get in Touch',
+                    'hero.status': 'AI Solutions & Product Engineer · Remote',
+                    'hero.title': 'Architecting the<br><span class="accent-word">Intelligent Future.</span>',
+                    'hero.desc': 'Passionate AI Engineer and Product Developer specializing in Large Language Models (LLMs) and AI-driven systems. Currently an engineer at <strong>Collegecornerstone</strong>, focused on transforming complex data into scalable, conversational intelligence.',
+                    'hero.ctaProjects': 'Explore Projects',
+                    'hero.ctaContact': 'Contact Me',
+                    'hero.email': 'Email',
+                    'profile.role': 'AI Solutions Engineer',
+                    'stat.liveApps': 'Live Apps',
+                    'stat.aiSaas': 'AI SaaS',
+                    'stat.bilingual': 'Bilingual',
+                    'work.eyebrow': '01 / Selected Work',
+                    'work.title': 'Shipped Products & AI Tools',
+                    'work.subtitle': 'Production web applications with live demos — combining AI-assisted workflows, deterministic guardrails, and clean user experiences.',
+                    'filter.all': 'All',
+                    'filter.web': 'Full-Stack Web',
+                    'filter.ai': 'AI & Data',
+                    'badge.live': 'LIVE',
+                    'btn.openDemo': 'Open Live Demo',
+                    'btn.code': 'Code',
+                    'btn.demo': 'Live Demo',
+                    'p1.kind': 'Featured · B2B Micro-SaaS',
+                    'p1.desc': 'Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.',
+                    'p2.kind': 'HealthTech SaaS',
+                    'p2.desc': 'Personal GERD & silent reflux (LPR) journal for discovering triggers with transparent, hallucination-free tracking and a 3-hour meal-to-sleep shield.',
+                    'p3.kind': 'B2B Micro-SaaS',
+                    'p3.title': 'Beauty Studio Assistant',
+                    'p3.desc': 'All-in-one beauty studio panel with AI-assisted treatment logging, recall radar, drag-and-drop scheduling, and an Instagram Bio calculator.',
+                    'p4.kind': 'Automotive · 3D Web',
+                    'p4.desc': 'Digital vehicle logbook turning service notes into structured maintenance records, smart service forecasts, inspection reminders, and one-click A4 PDF reports.',
+                    'p5.kind': 'Travel · Mapping',
+                    'p5.desc': 'Interactive travel planner featuring day-by-day itineraries, Leaflet map visualization, live weather forecasts, budget tracking, dynamic packing lists, and A4 PDF trip cards.',
+                    'p6.kind': 'LLM · RAG System',
+                    'p6.title': 'Career Mentor AI',
+                    'p6.desc': 'Intelligent career advisory system utilizing vector search and RAG architecture.',
+                    'p7.kind': 'Personal Finance',
+                    'p7.desc': 'An automated budget tracking and financial management system.',
+                    'p8.kind': 'Fitness Analytics',
+                    'p8.desc': 'Personal lifting analytics app for workout logging, progress tracking, personal records, and 1RM estimation.',
+                    'about.eyebrow': '02 / Background',
+                    'about.title': 'Experience & Technical Stack',
+                    'about.subtitle': 'Focusing on the convergence of Machine Learning, LLM Applications, and end-to-end Software Engineering.',
+                    'exp1.date': '01/2026 — Present',
+                    'exp1.badge': 'Current Role',
+                    'exp1.company': 'Collegecornerstone (Remote)',
+                    'exp1.role': 'AI Solutions Engineer & Project Coordinator',
+                    'exp1.desc': 'Leading the end-to-end development of AI-driven prototypes using Angular and Node.js. Architecting scalable systems and integrating AI solutions to drive commercial value.',
+                    'exp2.role': 'Software Intern',
+                    'exp2.desc': 'Full-stack development with Redux architecture.',
+                    'exp3.company': 'SDU IT Department',
+                    'exp3.role': 'Intern',
+                    'exp3.desc': 'CRUD operations with C# ASP.NET MVC.',
+                    'stack1.title': 'AI & LLM Systems',
+                    'stack2.title': 'Data & Machine Learning',
+                    'stack3.title': 'Engineering & Deployment',
+                    'edu.eyebrow': '03 / Credentials',
+                    'edu.title': 'Education & Certifications',
+                    'edu1.school': 'Suleyman Demirel University',
+                    'edu1.degree': "Computer Engineering · Bachelor's Degree",
+                    'edu2.degree': 'Artificial Intelligence Expertise Training',
+                    'edu3.date': 'Intensive Workshops',
+                    'edu3.school': 'BTK Academy',
+                    'edu3.degree': 'LLM App Development (80h) · ML with Python (70h)',
+                    cert1: 'Data Science & Analytics',
+                    cert2: 'Data Visualization with Python',
+                    cert3: 'RAG-Based Chatbot Training',
+                    cert4: 'Personalized Assistants & LLMs',
+                    cert5: 'NLP Fundamentals',
+                    'lang.tr': 'Turkish',
+                    'lang.trLevel': 'Native',
+                    'lang.en': 'English',
+                    'lang.enLevel': 'Advanced',
+                    'contact.eyebrow': '04 / Contact',
+                    'contact.title': 'Ready to build<br>something <span>intelligent?</span>',
+                    'contact.send': 'Send an Email',
+                    'contact.copy': 'Copy Address',
+                    'contact.copied': 'Copied!',
+                    'footer.role': 'Bora Kol · AI Solutions & Product Engineer',
+                    'footer.note': 'Built for speed, clarity, and shippable products.',
+                    themeToLight: 'Switch to light theme',
+                    themeToDark: 'Switch to dark theme',
+                    menuOpen: 'Open menu',
+                    menuClose: 'Close menu',
+                    backToTop: 'Back to top'
+                },
+                tr: {
+                    pageTitle: 'Bora Kol — Yapay Zeka Çözümleri & Ürün Mühendisi',
+                    skip: 'İçeriğe geç',
+                    'nav.projects': 'Projeler',
+                    'nav.experience': 'Deneyim',
+                    'nav.education': 'Eğitim',
+                    'nav.contact': 'İletişim',
+                    'nav.cta': 'İletişime Geç',
+                    'hero.status': 'Yapay Zeka & Ürün Mühendisi · Uzaktan',
+                    'hero.title': 'Akıllı Geleceği<br><span class="accent-word">Tasarlıyorum.</span>',
+                    'hero.desc': 'Büyük Dil Modelleri (LLM) ve yapay zeka destekli sistemler üzerine uzmanlaşmış bir Yapay Zeka ve Ürün Mühendisiyim. Şu anda <strong>Collegecornerstone</strong> bünyesinde karmaşık verileri ölçeklenebilir, akıllı ürünlere dönüştürmeye odaklanıyorum.',
+                    'hero.ctaProjects': 'Projeleri İncele',
+                    'hero.ctaContact': 'İletişime Geç',
+                    'hero.email': 'E-posta',
+                    'profile.role': 'Yapay Zeka Çözümleri Mühendisi',
+                    'stat.liveApps': 'Canlı Ürün',
+                    'stat.aiSaas': 'AI SaaS',
+                    'stat.bilingual': 'Çift Dilli',
+                    'work.eyebrow': '01 / Seçili Projeler',
+                    'work.title': 'Yayındaki Ürünler & AI Araçları',
+                    'work.subtitle': 'Canlı demosu açık, yayında olan web uygulamaları — yapay zeka destekli iş akışları, deterministik güvenlik katmanları ve yalın kullanıcı deneyimi.',
+                    'filter.all': 'Tümü',
+                    'filter.web': 'Full-Stack Web',
+                    'filter.ai': 'Yapay Zeka & Veri',
+                    'badge.live': 'CANLI',
+                    'btn.openDemo': 'Canlı Demoyu Aç',
+                    'btn.code': 'Kod',
+                    'btn.demo': 'Canlı Demo',
+                    'p1.kind': 'Öne Çıkan · B2B Micro-SaaS',
+                    'p1.desc': 'AI randevu asistanı, 7/24 herkese açık danışan linkleri, masa QR kartları ve otomatik hatırlatıcılar sunan gizlilik odaklı klinik randevu platformu.',
+                    'p2.kind': 'Sağlık Teknolojisi SaaS',
+                    'p2.desc': 'Klasik reflü (GERD) ve sessiz reflü (LPR) tetikleyicilerini şeffaf, halüsinasyonsuz takip ve 3 saatlik yemek–uyku kalkanıyla keşfetmeye yardımcı kişisel takip günlüğü.',
+                    'p3.kind': 'B2B Micro-SaaS',
+                    'p3.title': 'Güzellik Merkezi Stüdyo',
+                    'p3.desc': 'AI destekli işlem kaydı, geri çağırma radarı, sürükle-bırak randevu takvimi ve Instagram Bio fiyat hesaplayıcısı sunan hepsi bir arada güzellik merkezi paneli.',
+                    'p4.kind': 'Otomotiv · 3D Web',
+                    'p4.desc': 'Servis notlarını yapılandırılmış bakım kayıtlarına dönüştüren, akıllı bakım öngörüsü, muayene hatırlatıcısı ve tek tıkla A4 PDF satış karnesi sunan dijital araç karnesi.',
+                    'p5.kind': 'Seyahat · Haritalama',
+                    'p5.desc': 'Gün gün rota planlama, Leaflet harita gösterimi, canlı hava durumu, bütçe takibi, dinamik bavul listesi ve A4 PDF gezi kartı sunan interaktif seyahat planlayıcı.',
+                    'p6.kind': 'LLM · RAG Sistemi',
+                    'p6.title': 'Kariyer Mentoru AI',
+                    'p6.desc': 'Vektör arama ve RAG mimarisini kullanan akıllı kariyer danışmanlığı sistemi.',
+                    'p7.kind': 'Kişisel Finans',
+                    'p7.desc': 'Gelir-gider takibi ve kişisel bütçe yönetimi için geliştirilmiş otomasyon paneli.',
+                    'p8.kind': 'Antrenman Analitiği',
+                    'p8.desc': 'Antrenman kaydı, gelişim takibi, kişisel rekorlar ve 1RM tahmini sunan kişisel ağırlık analizi uygulaması.',
+                    'about.eyebrow': '02 / Özgeçmiş',
+                    'about.title': 'Deneyim & Teknik Yetkinlikler',
+                    'about.subtitle': 'Makine Öğrenmesi, LLM uygulamaları ve uçtan uca yazılım mühendisliğinin kesişimine odaklanıyorum.',
+                    'exp1.date': '01/2026 — Günümüz',
+                    'exp1.badge': 'Mevcut Pozisyon',
+                    'exp1.company': 'Collegecornerstone (Uzaktan)',
+                    'exp1.role': 'Yapay Zeka Çözümleri Mühendisi & Proje Koordinatörü',
+                    'exp1.desc': 'Angular ve Node.js kullanarak yapay zeka odaklı prototiplerin uçtan uca geliştirilmesine liderlik ediyorum. Ölçeklenebilir sistemler tasarlayıp ticari değer üreten AI çözümleri entegre ediyorum.',
+                    'exp2.role': 'Yazılım Stajyeri',
+                    'exp2.desc': 'Redux mimarisi ile full-stack geliştirme.',
+                    'exp3.company': 'SDÜ Bilgi İşlem Daire Başkanlığı',
+                    'exp3.role': 'Stajyer',
+                    'exp3.desc': 'C# ASP.NET MVC ile CRUD işlemleri.',
+                    'stack1.title': 'Yapay Zeka & LLM Sistemleri',
+                    'stack2.title': 'Veri & Makine Öğrenmesi',
+                    'stack3.title': 'Mühendislik & Yayınlama',
+                    'edu.eyebrow': '03 / Eğitim & Sertifikalar',
+                    'edu.title': 'Eğitim & Sertifikalar',
+                    'edu1.school': 'Süleyman Demirel Üniversitesi',
+                    'edu1.degree': 'Bilgisayar Mühendisliği · Lisans',
+                    'edu2.degree': 'Yapay Zeka Uzmanlık Eğitimi',
+                    'edu3.date': 'Yoğun Atölyeler',
+                    'edu3.school': 'BTK Akademi',
+                    'edu3.degree': 'LLM Uygulama Geliştirme (80s) · Python ile ML (70s)',
+                    cert1: 'Veri Bilimi ve Analitiği',
+                    cert2: 'Python ile Veri Görselleştirme',
+                    cert3: 'RAG Tabanlı Chatbot Eğitimi',
+                    cert4: 'Kişiselleştirilmiş Asistanlar ve LLM’ler',
+                    cert5: 'Doğal Dil İşleme (NLP) Temelleri',
+                    'lang.tr': 'Türkçe',
+                    'lang.trLevel': 'Ana Dil',
+                    'lang.en': 'İngilizce',
+                    'lang.enLevel': 'İleri Düzey',
+                    'contact.eyebrow': '04 / İletişim',
+                    'contact.title': 'Akıllı bir ürün<br>inşa etmeye <span>hazır mısın?</span>',
+                    'contact.send': 'E-posta Gönder',
+                    'contact.copy': 'Adresi Kopyala',
+                    'contact.copied': 'Kopyalandı!',
+                    'footer.role': 'Bora Kol · Yapay Zeka Çözümleri & Ürün Mühendisi',
+                    'footer.note': 'Hız, netlik ve yayına hazır ürünler için tasarlandı.',
+                    themeToLight: 'Açık temaya geç',
+                    themeToDark: 'Koyu temaya geç',
+                    menuOpen: 'Menüyü aç',
+                    menuClose: 'Menüyü kapat',
+                    backToTop: 'Yukarı çık'
+                }
+            };
+
+            let currentLang = 'en';
+            const langButtons = document.querySelectorAll('.lang-opt');
             const themeBtn = document.querySelector('.theme-toggle');
+            const navToggle = document.querySelector('.nav-toggle');
+
             const syncThemeButton = () => {
                 if (!themeBtn) return;
+                const t = translations[currentLang];
                 const isLight = root.getAttribute('data-theme') === 'light';
+                const label = isLight ? t.themeToDark : t.themeToLight;
                 themeBtn.setAttribute('aria-pressed', String(isLight));
-                themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+                themeBtn.setAttribute('aria-label', label);
+                themeBtn.setAttribute('title', label);
             };
-            syncThemeButton();
+
+            const applyLang = (lang, persist = true) => {
+                if (!translations[lang]) lang = 'en';
+                currentLang = lang;
+                const dict = translations[lang];
+                root.setAttribute('lang', lang);
+                document.title = dict.pageTitle;
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (dict[key] !== undefined) el.textContent = dict[key];
+                });
+                document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+                    const key = el.dataset.i18nHtml;
+                    if (dict[key] !== undefined) el.innerHTML = dict[key];
+                });
+
+                langButtons.forEach((btn) => {
+                    const active = btn.dataset.lang === lang;
+                    btn.classList.toggle('active', active);
+                    btn.setAttribute('aria-pressed', String(active));
+                });
+
+                if (backToTop) backToTop.setAttribute('aria-label', dict.backToTop);
+                if (navToggle) {
+                    const open = header?.classList.contains('menu-open');
+                    navToggle.setAttribute('aria-label', open ? dict.menuClose : dict.menuOpen);
+                }
+                syncThemeButton();
+
+                if (persist) {
+                    try { localStorage.setItem('bk-lang', lang); } catch {}
+                }
+            };
+
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            let savedLang = null;
+            try { savedLang = localStorage.getItem('bk-lang'); } catch {}
+            const initialLang = (urlLang === 'tr' || urlLang === 'en')
+                ? urlLang
+                : (savedLang === 'tr' || savedLang === 'en' ? savedLang : 'en');
+            applyLang(initialLang, false);
+
+            langButtons.forEach((btn) => {
+                btn.addEventListener('click', () => applyLang(btn.dataset.lang, true));
+            });
+
+            // 1. Theme Toggle (persisted + accessible)
             themeBtn?.addEventListener('click', () => {
                 const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
                 root.setAttribute('data-theme', next);
@@ -2159,13 +2439,13 @@
             });
 
             // 3. Mobile Drawer Toggle
-            const navToggle = document.querySelector('.nav-toggle');
             const mobileDrawer = document.getElementById('mobile-drawer');
             if (header && navToggle && mobileDrawer) {
                 const setMenu = (open) => {
+                    const dict = translations[currentLang];
                     header.classList.toggle('menu-open', open);
                     navToggle.setAttribute('aria-expanded', String(open));
-                    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                    navToggle.setAttribute('aria-label', open ? dict.menuClose : dict.menuOpen);
                     navToggle.innerHTML = open
                         ? '<i class="fas fa-xmark" aria-hidden="true"></i>'
                         : '<i class="fas fa-bars" aria-hidden="true"></i>';
@@ -2254,7 +2534,7 @@
                     try {
                         await navigator.clipboard.writeText(copyBtn.dataset.email);
                         copyBtn.classList.add('copied');
-                        if (label) label.textContent = 'Copied!';
+                        if (label) label.textContent = translations[currentLang]['contact.copied'];
                         if (icon) icon.className = 'fas fa-check';
                     } catch {
                         window.location.href = `mailto:${copyBtn.dataset.email}`;
@@ -2262,7 +2542,7 @@
                     }
                     setTimeout(() => {
                         copyBtn.classList.remove('copied');
-                        if (label) label.textContent = 'Copy Address';
+                        if (label) label.textContent = translations[currentLang]['contact.copy'];
                         if (icon) icon.className = 'far fa-copy';
                     }, 2000);
                 });
