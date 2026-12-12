@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dev.borakol.com/">
     <meta property="og:title" content="Bora Kol — AI Solutions &amp; Product Engineer">
-    <meta property="og:description" content="Building production AI-driven web apps, LLM systems, and deterministic product workflows. Explore 7 live deployed projects.">
+    <meta property="og:description" content="Building production AI-driven web apps, LLM systems, and deterministic product workflows. Explore 8 live deployed projects.">
     <meta property="og:image" content="https://dev.borakol.com/images/og-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bora Kol — AI Solutions &amp; Product Engineer">
-    <meta name="twitter:description" content="Building production AI-driven web apps, LLM systems, and deterministic product workflows. Explore 7 live deployed projects.">
+    <meta name="twitter:description" content="Building production AI-driven web apps, LLM systems, and deterministic product workflows. Explore 8 live deployed projects.">
     <meta name="twitter:image" content="https://dev.borakol.com/images/og-preview.png">
 
     <!-- Structured Data -->
@@ -769,23 +769,20 @@
             color: #fff;
         }
 
-        /* ==================== PROJECTS GRID (ORPHAN-FREE) ==================== */
+        /* ==================== PROJECTS GRID (ORPHAN-FREE 6-COL SYSTEM) ==================== */
         /*
-           All (7):     Card 1 spans full width (featured horizontal showcase) + Cards 2-7 form a balanced 3x2 grid.
-           Web (4):     Switches to clean 2x2 grid (all vertical cards).
-           AI/Data (3): Switches to clean 3x1 single row.
+           All (8):     Card 1 full-width spotlight (6) + 4 Full-Stack Web cards as 2x2 (span 3 each) + 3 AI/Data cards as 3x1 (span 2 each). Zero orphans!
+           Web (5):     Card 1 full-width spotlight (6) + 4 Full-Stack Web cards as 2x2 (span 3 each). Zero orphans!
+           AI/Data (3): 3 AI/Data cards as 3x1 (span 2 each). Zero orphans!
         */
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 24px;
         }
 
-        .project-grid[data-active-filter="web"] {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
         .project-card {
+            grid-column: span 2;
             display: flex;
             flex-direction: column;
             background: var(--surface);
@@ -796,41 +793,51 @@
             transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s var(--ease), opacity 0.6s ease;
         }
 
+        .project-card[data-category="web"]:not(.project-card--featured) {
+            grid-column: span 3;
+        }
+
         .project-card:hover {
             transform: translateY(-6px);
             border-color: var(--accent-border);
             box-shadow: var(--card-shadow-hover);
         }
 
-        /* Featured Full-Width Spotlight Card (active in "All" view) */
-        .project-grid[data-active-filter="all"] .project-card--featured {
+        /* Featured Full-Width Spotlight Card (active in "All" and "Full-Stack Web" views) */
+        .project-card--featured {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
             align-items: stretch;
         }
 
-        .project-grid[data-active-filter="all"] .project-card--featured .project-media {
+        .project-card--featured .project-media {
             border-bottom: none;
             border-right: 1px solid var(--border);
         }
 
-        .project-grid[data-active-filter="all"] .project-card--featured .project-shot {
+        .project-card--featured .project-shot {
             aspect-ratio: auto;
             height: 100%;
-            min-height: 290px;
+            min-height: 295px;
+            background: #F4F9F7;
         }
 
-        .project-grid[data-active-filter="all"] .project-card--featured .project-body {
+        .project-card--featured .project-shot img {
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .project-card--featured .project-body {
             padding: 32px;
             justify-content: center;
         }
 
-        .project-grid[data-active-filter="all"] .project-card--featured h3 {
+        .project-card--featured h3 {
             font-size: 1.65rem;
         }
 
-        .project-grid[data-active-filter="all"] .project-card--featured .project-desc {
+        .project-card--featured .project-desc {
             font-size: 0.98rem;
         }
 
@@ -1410,21 +1417,26 @@
                 max-width: 340px;
             }
 
-            .project-grid,
-            .project-grid[data-active-filter="web"] {
+            .project-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .project-grid[data-active-filter="all"] .project-card--featured {
+            .project-card,
+            .project-card[data-category="web"]:not(.project-card--featured) {
+                grid-column: span 1;
+            }
+
+            .project-card--featured {
+                grid-column: 1 / -1;
                 grid-template-columns: 1fr;
             }
 
-            .project-grid[data-active-filter="all"] .project-card--featured .project-media {
+            .project-card--featured .project-media {
                 border-right: none;
                 border-bottom: 1px solid var(--border);
             }
 
-            .project-grid[data-active-filter="all"] .project-card--featured .project-shot {
+            .project-card--featured .project-shot {
                 aspect-ratio: 16 / 9;
                 height: auto;
                 min-height: 0;
@@ -1477,16 +1489,19 @@
                 font-size: 1.35rem;
             }
 
-            .project-grid,
-            .project-grid[data-active-filter="web"] {
+            .project-grid {
                 grid-template-columns: 1fr;
             }
 
-            .project-grid[data-active-filter="all"] .project-card--featured .project-body {
+            .project-card--featured {
+                grid-column: span 1;
+            }
+
+            .project-card--featured .project-body {
                 padding: 22px 20px 24px;
             }
 
-            .project-grid[data-active-filter="all"] .project-card--featured h3 {
+            .project-card--featured h3 {
                 font-size: 1.3rem;
             }
 
@@ -1604,11 +1619,11 @@
 
                         <div class="profile-stats">
                             <div class="profile-stat">
-                                <div class="stat-num">7</div>
+                                <div class="stat-num">8</div>
                                 <div class="stat-label">Live Apps</div>
                             </div>
                             <div class="profile-stat">
-                                <div class="stat-num">4</div>
+                                <div class="stat-num">5</div>
                                 <div class="stat-label">AI SaaS</div>
                             </div>
                             <div class="profile-stat">
@@ -1632,29 +1647,61 @@
                     </div>
 
                     <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">7</span></button>
-                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Full-Stack Web <span class="count">4</span></button>
+                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">8</span></button>
+                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Full-Stack Web <span class="count">5</span></button>
                         <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Data <span class="count">3</span></button>
                     </div>
                 </div>
 
                 <div class="project-grid" data-active-filter="all">
-                    <!-- Project 1 (Featured Spotlight in All view): ReflüRehber -->
+                    <!-- Project 1 (Featured Spotlight): Session Helper -->
                     <article class="project-card project-card--featured reveal" data-category="web">
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                                 <span class="live-pill">LIVE</span>
                             </div>
-                            <a href="https://reflu-rehberi-nu.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of ReflüRehber">
-                                <img src="images/reflu-rehberi-ss.jpg" alt="ReflüRehber — GERD &amp; LPR Personal Tracking Guide interface" width="1024" height="484" fetchpriority="high" decoding="async">
+                            <a href="https://session-helper.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of Session Helper">
+                                <img src="images/session-helper-ss.jpg" alt="Session Helper — privacy-first clinic scheduling platform and AI booking concierge" width="1024" height="432" fetchpriority="high" decoding="async">
                                 <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind">Featured · HealthTech SaaS</span>
+                                <span class="project-kind">Featured · B2B Micro-SaaS</span>
                                 <span class="project-index">01</span>
+                            </div>
+                            <h3>Session Helper</h3>
+                            <div class="project-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">PostgreSQL</span>
+                                <span class="tag">Gemini AI</span>
+                            </div>
+                            <p class="project-desc">Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/BoraKol/session-helper" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                                <a href="https://session-helper.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: ReflüRehber -->
+                    <article class="project-card reveal" data-category="web">
+                        <div class="project-media">
+                            <div class="browser-bar">
+                                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <span class="live-pill">LIVE</span>
+                            </div>
+                            <a href="https://reflu-rehberi-nu.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of ReflüRehber">
+                                <img src="images/reflu-rehberi-ss.jpg" alt="ReflüRehber — GERD &amp; LPR Personal Tracking Guide interface" width="1024" height="484" decoding="async">
+                                <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
+                            </a>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-kind">HealthTech SaaS</span>
+                                <span class="project-index">02</span>
                             </div>
                             <h3>ReflüRehber</h3>
                             <div class="project-tags">
@@ -1671,7 +1718,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 2: Beauty Studio Assistant -->
+                    <!-- Project 3: Beauty Studio Assistant -->
                     <article class="project-card reveal" data-category="web">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1686,7 +1733,7 @@
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">B2B Micro-SaaS</span>
-                                <span class="project-index">02</span>
+                                <span class="project-index">03</span>
                             </div>
                             <h3>Beauty Studio Assistant</h3>
                             <div class="project-tags">
@@ -1703,7 +1750,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 3: OtoKarne -->
+                    <!-- Project 4: OtoKarne -->
                     <article class="project-card reveal" data-category="web">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1711,14 +1758,14 @@
                                 <span class="live-pill">LIVE</span>
                             </div>
                             <a href="https://oto-rehberi.vercel.app/" class="project-shot" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of OtoKarne">
-                                <img src="images/oto-karne-ss.jpg" alt="OtoKarne 3D vehicle maintenance logbook interface" width="1024" height="510" decoding="async">
+                                <img src="images/oto-karne-ss.jpg" alt="OtoKarne 3D vehicle maintenance logbook interface" width="1024" height="510" loading="lazy" decoding="async">
                                 <span class="shot-overlay"><span>Open Live Demo <i class="fas fa-arrow-up-right-from-square"></i></span></span>
                             </a>
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">Automotive · 3D Web</span>
-                                <span class="project-index">03</span>
+                                <span class="project-index">04</span>
                             </div>
                             <h3>OtoKarne</h3>
                             <div class="project-tags">
@@ -1735,7 +1782,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 4: RotaKarton -->
+                    <!-- Project 5: RotaKarton -->
                     <article class="project-card reveal" data-category="web">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1750,7 +1797,7 @@
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">Travel · Mapping</span>
-                                <span class="project-index">04</span>
+                                <span class="project-index">05</span>
                             </div>
                             <h3>RotaKarton</h3>
                             <div class="project-tags">
@@ -1767,7 +1814,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 5: Career Mentor AI -->
+                    <!-- Project 6: Career Mentor AI -->
                     <article class="project-card reveal" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1782,7 +1829,7 @@
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">LLM · RAG System</span>
-                                <span class="project-index">05</span>
+                                <span class="project-index">06</span>
                             </div>
                             <h3>Career Mentor AI</h3>
                             <div class="project-tags">
@@ -1799,7 +1846,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 6: Budget Tracker -->
+                    <!-- Project 7: Budget Tracker -->
                     <article class="project-card reveal" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1814,7 +1861,7 @@
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">Personal Finance</span>
-                                <span class="project-index">06</span>
+                                <span class="project-index">07</span>
                             </div>
                             <h3>Budget Tracker</h3>
                             <div class="project-tags">
@@ -1830,7 +1877,7 @@
                         </div>
                     </article>
 
-                    <!-- Project 7: Iron Insight -->
+                    <!-- Project 8: Iron Insight -->
                     <article class="project-card reveal" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
@@ -1845,7 +1892,7 @@
                         <div class="project-body">
                             <div class="project-meta">
                                 <span class="project-kind">Fitness Analytics</span>
-                                <span class="project-index">07</span>
+                                <span class="project-index">08</span>
                             </div>
                             <h3>Iron Insight</h3>
                             <div class="project-tags">
