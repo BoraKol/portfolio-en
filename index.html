@@ -1046,13 +1046,176 @@
             font-size: 0.9rem;
             line-height: 1.62;
             color: var(--text-muted);
-            margin-bottom: 22px;
+            margin-bottom: 16px;
+        }
+
+        .featured-highlights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 4px 0 18px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+        }
+
+        .featured-highlights li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.83rem;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        .featured-highlights li i {
+            color: var(--accent);
+            font-size: 0.78rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .featured-highlights li strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .arch-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            align-self: flex-start;
+            margin-bottom: 18px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+
+        .arch-trigger:hover {
+            color: var(--text);
+            gap: 10px;
         }
 
         .project-links {
             display: flex;
             gap: 10px;
             margin-top: auto;
+        }
+
+        /* Case Study / Architecture Modal */
+        dialog.case-modal {
+            margin: auto;
+            width: min(660px, calc(100vw - 32px));
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        dialog.case-modal::backdrop {
+            background: rgba(5, 7, 12, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .modal-inner {
+            padding: 28px;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text);
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .modal-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .modal-block {
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+        }
+
+        .modal-block-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .modal-block-label--outcome {
+            color: var(--emerald-text);
+        }
+
+        .modal-block p {
+            font-size: 0.9rem;
+            line-height: 1.62;
+            color: var(--text-secondary);
+        }
+
+        .modal-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-foot .btn {
+            flex: 1 1 160px;
         }
 
         .project-links .btn {
@@ -1658,12 +1821,12 @@
 
                         <div class="profile-stats">
                             <div class="profile-stat">
-                                <div class="stat-num">8</div>
-                                <div class="stat-label" data-i18n="stat.liveApps">Live Apps</div>
+                                <div class="stat-num">5</div>
+                                <div class="stat-label" data-i18n="stat.aiSaas">Production SaaS</div>
                             </div>
                             <div class="profile-stat">
-                                <div class="stat-num">5</div>
-                                <div class="stat-label" data-i18n="stat.aiSaas">AI SaaS</div>
+                                <div class="stat-num">8</div>
+                                <div class="stat-label" data-i18n="stat.liveApps">Live Demos</div>
                             </div>
                             <div class="profile-stat">
                                 <div class="stat-num">TR·EN</div>
@@ -1686,13 +1849,13 @@
                     </div>
 
                     <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all"><span data-i18n="filter.all">All</span> <span class="count">8</span></button>
-                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web"><span data-i18n="filter.web">Full-Stack Web</span> <span class="count">5</span></button>
-                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai"><span data-i18n="filter.ai">AI &amp; Data</span> <span class="count">3</span></button>
+                        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="web"><span data-i18n="filter.web">Production Apps</span> <span class="count">5</span></button>
+                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai"><span data-i18n="filter.ai">Labs &amp; Prototypes</span> <span class="count">3</span></button>
+                        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="all"><span data-i18n="filter.all">All</span> <span class="count">8</span></button>
                     </div>
                 </div>
 
-                <div class="project-grid" data-active-filter="all">
+                <div class="project-grid" data-active-filter="web">
                     <!-- Project 1 (Featured Spotlight): Session Helper -->
                     <article class="project-card project-card--featured reveal" data-category="web">
                         <div class="project-media">
@@ -1717,7 +1880,13 @@
                                 <span class="tag">PostgreSQL</span>
                                 <span class="tag">Gemini AI</span>
                             </div>
-                            <p class="project-desc" data-i18n="p1.desc">Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.</p>
+                            <p class="project-desc" data-i18n="p1.desc">Privacy-first clinic scheduling platform pairing natural-language Turkish booking with strict calendar guardrails and Zero-PII public client links.</p>
+                            <ul class="featured-highlights">
+                                <li><i class="fas fa-shield-halved" aria-hidden="true"></i><span data-i18n-html="p1.hl1"><strong>Zero-PII Client Links:</strong> Login-free 10-day availability pages with zero personal data exposure.</span></li>
+                                <li><i class="fas fa-calendar-check" aria-hidden="true"></i><span data-i18n-html="p1.hl2"><strong>Deterministic Slot Guard:</strong> Enforces working days, lunch breaks, and session buffers across all flows.</span></li>
+                                <li><i class="fas fa-user-check" aria-hidden="true"></i><span data-i18n-html="p1.hl3"><strong>Live Human Takeover:</strong> Instant specialist handoff, anonymous calendar mode, and audit log on Neon PostgreSQL.</span></li>
+                            </ul>
+                            <button type="button" class="arch-trigger" data-case="p1"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/session-helper" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://session-helper.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1749,7 +1918,8 @@
                                 <span class="tag">Firebase</span>
                                 <span class="tag">HealthTech</span>
                             </div>
-                            <p class="project-desc" data-i18n="p2.desc">Personal GERD &amp; silent reflux (LPR) journal for discovering triggers with transparent, hallucination-free tracking and a 3-hour meal-to-sleep shield.</p>
+                            <p class="project-desc" data-i18n="p2.desc">Clinical-guideline-aware GERD &amp; silent reflux (LPR) tracker separating personal observations from medical consensus with deterministic red-flag safety guards.</p>
+                            <button type="button" class="arch-trigger" data-case="p2"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/reflu-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://reflu-rehberi-nu.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1781,7 +1951,8 @@
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc" data-i18n="p3.desc">All-in-one beauty studio panel with AI-assisted treatment logging, recall radar, drag-and-drop scheduling, and an Instagram Bio calculator.</p>
+                            <p class="project-desc" data-i18n="p3.desc">Beauty studio operations suite pairing human-in-the-loop Turkish note extraction with deterministic recall cycles and zero-hallucination aftercare templates.</p>
+                            <button type="button" class="arch-trigger" data-case="p3"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/guzellik-studyo-asistani" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://guzellik-studyo-asistani.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1813,7 +1984,8 @@
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc" data-i18n="p4.desc">Digital vehicle logbook turning service notes into structured maintenance records, smart service forecasts, inspection reminders, and one-click A4 PDF reports.</p>
+                            <p class="project-desc" data-i18n="p4.desc">Vehicle maintenance cockpit combining natural-language service parsing, predictive mileage forecasting, .ics calendar sync, and one-click A4 PDF resale reports.</p>
+                            <button type="button" class="arch-trigger" data-case="p4"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/oto-rehberi" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://oto-rehberi.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1845,7 +2017,8 @@
                                 <span class="tag">Gemini AI</span>
                                 <span class="tag">Firebase</span>
                             </div>
-                            <p class="project-desc" data-i18n="p5.desc">Interactive travel planner featuring day-by-day itineraries, Leaflet map visualization, live weather forecasts, budget tracking, dynamic packing lists, and A4 PDF trip cards.</p>
+                            <p class="project-desc" data-i18n="p5.desc">Privacy-first travel workbench for all 81 provinces—combining OpenStreetMap-verified routing, Held-Karp / 2-Opt TSP optimization, and weather-driven packing rules.</p>
+                            <button type="button" class="arch-trigger" data-case="p5"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/rota-karton" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://rota-karton.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1853,8 +2026,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 6: Career Mentor AI -->
-                    <article class="project-card reveal" data-category="ai">
+                    <!-- Project 6 (Labs): Career Mentor AI -->
+                    <article class="project-card reveal is-hidden" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1867,17 +2040,18 @@
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind" data-i18n="p6.kind">LLM · RAG System</span>
+                                <span class="project-kind" data-i18n="p6.kind">Lab · LLM &amp; FastAPI</span>
                                 <span class="project-index">06</span>
                             </div>
                             <h3 data-i18n="p6.title">Career Mentor AI</h3>
                             <div class="project-tags">
                                 <span class="tag">LLM</span>
-                                <span class="tag">RAG</span>
                                 <span class="tag">FastAPI</span>
+                                <span class="tag">Streamlit</span>
                                 <span class="tag">Docker</span>
                             </div>
-                            <p class="project-desc" data-i18n="p6.desc">Intelligent career advisory system utilizing vector search and RAG architecture.</p>
+                            <p class="project-desc" data-i18n="p6.desc">Decoupled CV vs. job-description analyzer connecting a Dockerized Streamlit frontend to a FastAPI LLM backend.</p>
+                            <button type="button" class="arch-trigger" data-case="p6"><i class="fas fa-sitemap" aria-hidden="true"></i> <span data-i18n="btn.arch">Architecture &amp; Guardrails</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/kariyer_mentoru_ai" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://kariyer-mentoru-ai.streamlit.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1885,8 +2059,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 7: Budget Tracker -->
-                    <article class="project-card reveal" data-category="ai">
+                    <!-- Project 7 (Labs): Budget Tracker -->
+                    <article class="project-card reveal is-hidden" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1899,7 +2073,7 @@
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind" data-i18n="p7.kind">Personal Finance</span>
+                                <span class="project-kind" data-i18n="p7.kind">Lab · Personal Finance</span>
                                 <span class="project-index">07</span>
                             </div>
                             <h3>Budget Tracker</h3>
@@ -1908,7 +2082,7 @@
                                 <span class="tag">Python</span>
                                 <span class="tag">Data Analysis</span>
                             </div>
-                            <p class="project-desc" data-i18n="p7.desc">An automated budget tracking and financial management system.</p>
+                            <p class="project-desc" data-i18n="p7.desc">Bilingual personal budget tracking and expense categorization prototype built with Streamlit.</p>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/Budget-Tracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://finance-flow.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -1916,8 +2090,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 8: Iron Insight -->
-                    <article class="project-card reveal" data-category="ai">
+                    <!-- Project 8 (Labs): Iron Insight -->
+                    <article class="project-card reveal is-hidden" data-category="ai">
                         <div class="project-media">
                             <div class="browser-bar">
                                 <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1930,7 +2104,7 @@
                         </div>
                         <div class="project-body">
                             <div class="project-meta">
-                                <span class="project-kind" data-i18n="p8.kind">Fitness Analytics</span>
+                                <span class="project-kind" data-i18n="p8.kind">Lab · Fitness Analytics</span>
                                 <span class="project-index">08</span>
                             </div>
                             <h3>Iron Insight</h3>
@@ -1939,7 +2113,7 @@
                                 <span class="tag">Data Viz</span>
                                 <span class="tag">Analytics</span>
                             </div>
-                            <p class="project-desc" data-i18n="p8.desc">Personal lifting analytics app for workout logging, progress tracking, personal records, and 1RM estimation.</p>
+                            <p class="project-desc" data-i18n="p8.desc">Personal lifting analytics prototype for workout logging, personal records, and Brzycki 1RM estimation.</p>
                             <div class="project-links">
                                 <a href="https://github.com/BoraKol/Iron-Insight" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                                 <a href="https://iron-insight.streamlit.app/" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -2150,6 +2324,42 @@
         </div>
     </footer>
 
+    <!-- ARCHITECTURE / CASE STUDY MODAL -->
+    <dialog class="case-modal" id="case-modal" aria-labelledby="case-modal-title">
+        <div class="modal-inner">
+            <div class="modal-head">
+                <div>
+                    <div class="modal-eyebrow" id="case-modal-eyebrow">Architecture Case Study</div>
+                    <h3 class="modal-title" id="case-modal-title"></h3>
+                    <div class="modal-tags" id="case-modal-tags"></div>
+                </div>
+                <button type="button" class="icon-btn" id="case-modal-close" aria-label="Close modal">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="modal-blocks">
+                <div class="modal-block">
+                    <div class="modal-block-label"><i class="fas fa-bullseye" aria-hidden="true"></i> <span data-i18n="modal.problem">Problem &amp; Constraint</span></div>
+                    <p id="case-modal-problem"></p>
+                </div>
+                <div class="modal-block">
+                    <div class="modal-block-label"><i class="fas fa-shield-halved" aria-hidden="true"></i> <span data-i18n="modal.arch">AI Architecture &amp; Guardrails</span></div>
+                    <p id="case-modal-arch"></p>
+                </div>
+                <div class="modal-block">
+                    <div class="modal-block-label modal-block-label--outcome"><i class="fas fa-circle-check" aria-hidden="true"></i> <span data-i18n="modal.outcome">Engineering Outcome</span></div>
+                    <p id="case-modal-outcome"></p>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <a href="#" id="case-modal-code" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
+                <a href="#" id="case-modal-demo" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+    </dialog>
+
     <script>
         (() => {
             const root = document.documentElement;
@@ -2174,37 +2384,44 @@
                     'hero.ctaContact': 'Contact Me',
                     'hero.email': 'Email',
                     'profile.role': 'AI Solutions Engineer',
-                    'stat.liveApps': 'Live Apps',
-                    'stat.aiSaas': 'AI SaaS',
+                    'stat.liveApps': 'Live Demos',
+                    'stat.aiSaas': 'Production SaaS',
                     'stat.bilingual': 'Bilingual',
                     'work.eyebrow': '01 / Selected Work',
                     'work.title': 'Shipped Products & AI Tools',
                     'work.subtitle': 'Production web applications with live demos — combining AI-assisted workflows, deterministic guardrails, and clean user experiences.',
                     'filter.all': 'All',
-                    'filter.web': 'Full-Stack Web',
-                    'filter.ai': 'AI & Data',
+                    'filter.web': 'Production Apps',
+                    'filter.ai': 'Labs & Prototypes',
                     'badge.live': 'LIVE',
                     'btn.openDemo': 'Open Live Demo',
+                    'btn.arch': 'Architecture & Guardrails',
                     'btn.code': 'Code',
                     'btn.demo': 'Live Demo',
+                    'modal.problem': 'Problem & Constraint',
+                    'modal.arch': 'AI Architecture & Guardrails',
+                    'modal.outcome': 'Engineering Outcome',
                     'p1.kind': 'Featured · B2B Micro-SaaS',
-                    'p1.desc': 'Privacy-first clinic scheduling platform with an AI booking concierge, 24/7 public client links, QR desk cards, and automated reminders.',
+                    'p1.desc': 'Privacy-first clinic scheduling platform pairing natural-language Turkish booking with strict calendar guardrails and Zero-PII public client links.',
+                    'p1.hl1': '<strong>Zero-PII Client Links:</strong> Login-free 10-day availability pages with zero personal data exposure.',
+                    'p1.hl2': '<strong>Deterministic Slot Guard:</strong> Enforces working days, lunch breaks, and session buffers across all flows.',
+                    'p1.hl3': '<strong>Live Human Takeover:</strong> Instant specialist handoff, anonymous calendar mode, and audit log on Neon PostgreSQL.',
                     'p2.kind': 'HealthTech SaaS',
-                    'p2.desc': 'Personal GERD & silent reflux (LPR) journal for discovering triggers with transparent, hallucination-free tracking and a 3-hour meal-to-sleep shield.',
+                    'p2.desc': 'Clinical-guideline-aware GERD & silent reflux (LPR) tracker separating personal observations from medical consensus with deterministic red-flag safety guards.',
                     'p3.kind': 'B2B Micro-SaaS',
                     'p3.title': 'Beauty Studio Assistant',
-                    'p3.desc': 'All-in-one beauty studio panel with AI-assisted treatment logging, recall radar, drag-and-drop scheduling, and an Instagram Bio calculator.',
+                    'p3.desc': 'Beauty studio operations suite pairing human-in-the-loop Turkish note extraction with deterministic recall cycles and zero-hallucination aftercare templates.',
                     'p4.kind': 'Automotive · 3D Web',
-                    'p4.desc': 'Digital vehicle logbook turning service notes into structured maintenance records, smart service forecasts, inspection reminders, and one-click A4 PDF reports.',
+                    'p4.desc': 'Vehicle maintenance cockpit combining natural-language service parsing, predictive mileage forecasting, .ics calendar sync, and one-click A4 PDF resale reports.',
                     'p5.kind': 'Travel · Mapping',
-                    'p5.desc': 'Interactive travel planner featuring day-by-day itineraries, Leaflet map visualization, live weather forecasts, budget tracking, dynamic packing lists, and A4 PDF trip cards.',
-                    'p6.kind': 'LLM · RAG System',
+                    'p5.desc': 'Privacy-first travel workbench for all 81 provinces—combining OpenStreetMap-verified routing, Held-Karp / 2-Opt TSP optimization, and weather-driven packing rules.',
+                    'p6.kind': 'Lab · LLM & FastAPI',
                     'p6.title': 'Career Mentor AI',
-                    'p6.desc': 'Intelligent career advisory system utilizing vector search and RAG architecture.',
-                    'p7.kind': 'Personal Finance',
-                    'p7.desc': 'An automated budget tracking and financial management system.',
-                    'p8.kind': 'Fitness Analytics',
-                    'p8.desc': 'Personal lifting analytics app for workout logging, progress tracking, personal records, and 1RM estimation.',
+                    'p6.desc': 'Decoupled CV vs. job-description analyzer connecting a Dockerized Streamlit frontend to a FastAPI LLM backend.',
+                    'p7.kind': 'Lab · Personal Finance',
+                    'p7.desc': 'Bilingual personal budget tracking and expense categorization prototype built with Streamlit.',
+                    'p8.kind': 'Lab · Fitness Analytics',
+                    'p8.desc': 'Personal lifting analytics prototype for workout logging, personal records, and Brzycki 1RM estimation.',
                     'about.eyebrow': '02 / Background',
                     'about.title': 'Experience & Technical Stack',
                     'about.subtitle': 'Focusing on the convergence of Machine Learning, LLM Applications, and end-to-end Software Engineering.',
@@ -2266,37 +2483,44 @@
                     'hero.ctaContact': 'İletişime Geç',
                     'hero.email': 'E-posta',
                     'profile.role': 'Yapay Zeka Çözümleri Mühendisi',
-                    'stat.liveApps': 'Canlı Ürün',
-                    'stat.aiSaas': 'AI SaaS',
+                    'stat.liveApps': 'Canlı Demo',
+                    'stat.aiSaas': 'Yayında SaaS',
                     'stat.bilingual': 'Çift Dilli',
                     'work.eyebrow': '01 / Seçili Projeler',
                     'work.title': 'Yayındaki Ürünler & AI Araçları',
                     'work.subtitle': 'Canlı demosu açık, yayında olan web uygulamaları — yapay zeka destekli iş akışları, deterministik güvenlik katmanları ve yalın kullanıcı deneyimi.',
                     'filter.all': 'Tümü',
-                    'filter.web': 'Full-Stack Web',
-                    'filter.ai': 'Yapay Zeka & Veri',
+                    'filter.web': 'Yayındaki Ürünler',
+                    'filter.ai': 'Labs & Prototipler',
                     'badge.live': 'CANLI',
                     'btn.openDemo': 'Canlı Demoyu Aç',
+                    'btn.arch': 'Mimari & Guardrails',
                     'btn.code': 'Kod',
                     'btn.demo': 'Canlı Demo',
+                    'modal.problem': 'Problem & Kısıt',
+                    'modal.arch': 'AI Mimarisi & Guardrails',
+                    'modal.outcome': 'Mühendislik Çıktısı',
                     'p1.kind': 'Öne Çıkan · B2B Micro-SaaS',
-                    'p1.desc': 'AI randevu asistanı, 7/24 herkese açık danışan linkleri, masa QR kartları ve otomatik hatırlatıcılar sunan gizlilik odaklı klinik randevu platformu.',
+                    'p1.desc': 'Doğal Türkçe randevu asistanını katı takvim kuralları ve kişisel veri sızdırmayan (Zero-PII) 7/24 danışan linkleriyle birleştiren klinik randevu platformu.',
+                    'p1.hl1': '<strong>Zero-PII Danışan Linki:</strong> Giriş gerektirmeyen ve kişisel veri sızdırmayan 10 günlük canlı boş saat sayfası.',
+                    'p1.hl2': '<strong>Deterministik Takvim Koruması:</strong> Çalışma günleri, öğle arası ve seans arası molaları tüm akışlarda otomatik zorlar.',
+                    'p1.hl3': '<strong>Canlı Uzman Devralma:</strong> Anında sohbet devralma, isimsiz takvim görünümü ve Neon PostgreSQL gizlilik denetim günlüğü.',
                     'p2.kind': 'Sağlık Teknolojisi SaaS',
-                    'p2.desc': 'Klasik reflü (GERD) ve sessiz reflü (LPR) tetikleyicilerini şeffaf, halüsinasyonsuz takip ve 3 saatlik yemek–uyku kalkanıyla keşfetmeye yardımcı kişisel takip günlüğü.',
+                    'p2.desc': 'Kişisel gözlemleri genel klinik uzlaşıdan şeffaf biçimde ayıran, deterministik kırmızı bayrak korumalı GERD ve sessiz reflü (LPR) takip uygulaması.',
                     'p3.kind': 'B2B Micro-SaaS',
                     'p3.title': 'Güzellik Merkezi Stüdyo',
-                    'p3.desc': 'AI destekli işlem kaydı, geri çağırma radarı, sürükle-bırak randevu takvimi ve Instagram Bio fiyat hesaplayıcısı sunan hepsi bir arada güzellik merkezi paneli.',
+                    'p3.desc': 'İnsan onaylı (Human-in-the-Loop) Türkçe işlem ayrıştırmayı deterministik geri çağırma döngüleri ve sıfır halüsinasyonlu bakım şablonlarıyla birleştiren stüdyo paneli.',
                     'p4.kind': 'Otomotiv · 3D Web',
-                    'p4.desc': 'Servis notlarını yapılandırılmış bakım kayıtlarına dönüştüren, akıllı bakım öngörüsü, muayene hatırlatıcısı ve tek tıkla A4 PDF satış karnesi sunan dijital araç karnesi.',
+                    'p4.desc': 'Doğal dil servis notu ayrıştırma, kilometre tabanlı bakım öngörüsü, .ics takvim entegrasyonu ve tek tıkla A4 PDF satış karnesi sunan araç bakım kokpiti.',
                     'p5.kind': 'Seyahat · Haritalama',
-                    'p5.desc': 'Gün gün rota planlama, Leaflet harita gösterimi, canlı hava durumu, bütçe takibi, dinamik bavul listesi ve A4 PDF gezi kartı sunan interaktif seyahat planlayıcı.',
-                    'p6.kind': 'LLM · RAG Sistemi',
+                    'p5.desc': '81 il için OpenStreetMap doğrulamalı rota, Held-Karp / 2-Opt TSP optimizasyonu ve canlı hava durumuna uyarlanan bavul motoru sunan gizlilik odaklı gezi masası.',
+                    'p6.kind': 'Lab · LLM & FastAPI',
                     'p6.title': 'Kariyer Mentoru AI',
-                    'p6.desc': 'Vektör arama ve RAG mimarisini kullanan akıllı kariyer danışmanlığı sistemi.',
-                    'p7.kind': 'Kişisel Finans',
-                    'p7.desc': 'Gelir-gider takibi ve kişisel bütçe yönetimi için geliştirilmiş otomasyon paneli.',
-                    'p8.kind': 'Antrenman Analitiği',
-                    'p8.desc': 'Antrenman kaydı, gelişim takibi, kişisel rekorlar ve 1RM tahmini sunan kişisel ağırlık analizi uygulaması.',
+                    'p6.desc': 'Dockerize Streamlit arayüzünü FastAPI tabanlı LLM servisine bağlayan ayrıştırılmış CV–ilan uyumluluk analizörü.',
+                    'p7.kind': 'Lab · Kişisel Finans',
+                    'p7.desc': 'Streamlit ile geliştirilmiş çift dilli kişisel bütçe ve gelir-gider takip prototipi.',
+                    'p8.kind': 'Lab · Antrenman Analitiği',
+                    'p8.desc': 'Antrenman kaydı, kişisel rekor takibi ve Brzycki 1RM tahmini sunan ağırlık analizi prototipi.',
                     'about.eyebrow': '02 / Özgeçmiş',
                     'about.title': 'Deneyim & Teknik Yetkinlikler',
                     'about.subtitle': 'Makine Öğrenmesi, LLM uygulamaları ve uçtan uca yazılım mühendisliğinin kesişimine odaklanıyorum.',
@@ -2548,7 +2772,168 @@
                 });
             }
 
-            // 8. Auto Year
+            // 8. Engineering Case Study Modal
+            const caseStudies = {
+                p1: {
+                    tags: ['React 19', 'TypeScript', 'Neon PostgreSQL', 'Gemini AI'],
+                    code: 'https://github.com/BoraKol/session-helper',
+                    demo: 'https://session-helper.vercel.app/',
+                    en: {
+                        eyebrow: '01 · Architecture Case Study',
+                        title: 'Session Helper',
+                        problem: 'Independent clinicians (psychologists, dietitians, physiotherapists) lose hours coordinating bookings over WhatsApp while facing patient privacy (PII) exposure risks and overlapping schedule conflicts.',
+                        arch: 'Natural-language Turkish text and voice-note intent parsing constrained by a deterministic scheduling engine enforcing working days, lunch breaks, and session buffers on Neon PostgreSQL—paired with Zero-PII public booking links (/?randevu=code), anonymous calendar view, and instant human specialist takeover.',
+                        outcome: 'Conflict-free 24/7 booking across AI chat, manual entry, and public 10-day availability links, with zero client PII leaked on public pages and a centralized privacy audit log.'
+                    },
+                    tr: {
+                        eyebrow: '01 · Mimari Vaka Analizi',
+                        title: 'Session Helper',
+                        problem: 'Bireysel uzmanlar (psikolojik danışman, diyetisyen, fizyoterapist) randevuları WhatsApp üzerinden koordine ederken hem zaman kaybediyor hem de kişisel veri (PII) sızıntısı ve çakışma riskiyle karşılaşıyor.',
+                        arch: 'Doğal Türkçe metin ve sesli not ayrıştırma akışı; çalışma günleri, öğle arası ve seans arası mola (buffer) kurallarını Neon PostgreSQL üzerinde zorlayan deterministik takvim motoru, Zero-PII herkese açık randevu linki (/?randevu=kod), isimsiz takvim görünümü ve canlı uzman devralma (Human Takeover) ile sınırlandırıldı.',
+                        outcome: 'AI sohbeti, manuel kayıt ve 10 günlük canlı boş saat sayfalarında sıfır çakışmalı 7/24 randevu yönetimi, herkese açık sayfalarda sıfır PII sızıntısı ve merkezi gizlilik denetim günlüğü.'
+                    }
+                },
+                p2: {
+                    tags: ['React 19', 'TypeScript', 'Firebase', 'Gemini JSON + Offline Fallback'],
+                    code: 'https://github.com/BoraKol/reflu-rehberi',
+                    demo: 'https://reflu-rehberi-nu.vercel.app/',
+                    en: {
+                        eyebrow: '02 · Architecture Case Study',
+                        title: 'ReflüRehber',
+                        problem: 'Reflux patients struggle to separate classic GERD from silent LPR triggers, while unguarded LLM health tools risk hallucinated clinical diagnoses or unsafe responses to urgent alarm symptoms.',
+                        arch: 'Server-side Gemini JSON extraction paired with a complete offline Turkish lexicon fallback, a mandatory human-in-the-loop review/edit step before saving, Belafsky RSI scoring, minimum-sample correlation protection (≥3 logs), and a deterministic Red Flag Guard for alarm symptoms (chest pain, dysphagia, dyspnea).',
+                        outcome: 'Zero fabricated clinical advice, full offline-resilient logging, and transparent separation between personal trigger rates and general clinical consensus.'
+                    },
+                    tr: {
+                        eyebrow: '02 · Mimari Vaka Analizi',
+                        title: 'ReflüRehber',
+                        problem: 'Reflü hastaları klasik GERD ile sessiz reflü (LPR) tetikleyicilerini ayırmakta zorlanırken, denetimsiz LLM sağlık araçları halüsinasyonlu teşhis ve acil belirtilerde güvensiz yanıt riski taşır.',
+                        arch: 'Sunucu taraflı Gemini JSON ayrıştırıcı tam çevrimdışı Türkçe sözlük yedeklemesiyle eşleştirildi; kayıt öncesi zorunlu kullanıcı onay/düzenleme adımı, Belafsky RSI skorlaması, minimum örneklem koruması (≥3 kayıt) ve göğüs ağrısı/disfaji/nefes darlığı gibi alarm ifadeleri için deterministik Red Flag Guard eklendi.',
+                        outcome: 'Sıfır uydurma klinik öneri, çevrimdışı kesintisiz kayıt deneyimi ve kişisel tetikleyici oranları ile genel klinik uzlaşının şeffaf biçimde ayrıştırılması.'
+                    }
+                },
+                p3: {
+                    tags: ['React 19', 'TypeScript', 'Gemini AI', 'Firebase Storage'],
+                    code: 'https://github.com/BoraKol/guzellik-studyo-asistani',
+                    demo: 'https://guzellik-studyo-asistani.vercel.app/',
+                    en: {
+                        eyebrow: '03 · Architecture Case Study',
+                        title: 'Beauty Studio Assistant',
+                        problem: 'Beauty studios track multi-session packages, 21–45 day treatment recall cycles, and contraindication/aftercare instructions across scattered WhatsApp messages where hallucinated skincare advice poses safety risks.',
+                        arch: 'Human-in-the-loop parser turning free-text Turkish specialist notes into structured treatment fields, 100% deterministic auto-tagging with Turkish negation awareness (e.g. "kızarıklık yok"), static verified aftercare & contraindication cards (zero medical hallucination), zero-API wa.me follow-up links, and browser-side createImageBitmap + Canvas compression before Firebase Storage upload.',
+                        outcome: 'Deterministic recall prioritization, memory-safe before/after photo archiving, and full manual operation even with no external AI API key configured.'
+                    },
+                    tr: {
+                        eyebrow: '03 · Mimari Vaka Analizi',
+                        title: 'Güzellik Merkezi Stüdyo',
+                        problem: 'Güzellik merkezleri paket sayaçlarını, 21–45 günlük bakım döngülerini ve işlem sonrası uyarıları dağınık WhatsApp yazışmalarında tutarken, AI tarafından uydurulmuş bakım talimatları güvenlik riski oluşturur.',
+                        arch: 'Serbest Türkçe uzman notlarını kontrollü onay (Human-in-the-Loop) ile yapılandırılmış kayda çeviren ayrıştırıcı, Türkçe olumsuzlama ("kızarıklık yok") farkındalıklı %100 deterministik otomatik etiketleme, tamamen statik onaylı bakım/kontrendikasyon kartları, Zero-API wa.me hatırlatma bağlantıları ve tarayıcıda createImageBitmap + Canvas görsel sıkıştırma kurgulandı.',
+                        outcome: 'Deterministik geri çağırma radarı, bellek dostu öncesi/sonrası fotoğraf arşivi ve API anahtarı olmadan bile eksiksiz çalışan kesintisiz stüdyo operasyonu.'
+                    }
+                },
+                p4: {
+                    tags: ['React 19', 'Three.js', 'Gemini AI', 'Firebase', 'jsPDF'],
+                    code: 'https://github.com/BoraKol/oto-rehberi',
+                    demo: 'https://oto-rehberi.vercel.app/',
+                    en: {
+                        eyebrow: '04 · Architecture Case Study',
+                        title: 'OtoKarne',
+                        problem: 'Vehicle owners lose mechanic receipts, miss periodic TÜVTÜRK inspection and insurance renewals, and lack verifiable maintenance history when reselling a car.',
+                        arch: 'Natural-language mechanic notes parsed into structured oil/filter/part/cost schemas on Firestore, paired with deterministic mileage-velocity forecasting for next service date & target km, Recharts spend/mileage analytics, standards-compliant .ics calendar export (Apple/Google/Outlook), interactive Three.js 3D hero, and client-side single-page A4 jsPDF generation.',
+                        outcome: 'Complete digital vehicle memory uniting predictive maintenance alerts, cross-platform calendar reminders, and trust-building A4 PDF resale reports.'
+                    },
+                    tr: {
+                        eyebrow: '04 · Mimari Vaka Analizi',
+                        title: 'OtoKarne',
+                        problem: 'Araç sahipleri servis fişlerini kaybediyor, periyodik TÜVTÜRK muayene ve sigorta tarihlerini kaçırıyor ve araç satarken düzenli bir bakım geçmişi sunamıyor.',
+                        arch: 'Doğal dildeki usta notları Gemini + Firestore ile yağ/filtre/parça/maliyet şemasına ayrıştırıldı; sürüş temposuna göre hedef kilometre ve tarih hesaplayan deterministik öngörü motoru, Recharts harcama/km grafikleri, Apple/Google/Outlook uyumlu .ics takvim dışa aktarımı, Three.js 3D sahne ve istemci taraflı tek sayfa A4 jsPDF üretimi birleştirildi.',
+                        outcome: 'Öngörülü bakım uyarıları, takvim hatırlatıcıları ve satışta güven veren A4 PDF bakım karnesini tek kokpitte birleştiren dijital araç hafızası.'
+                    }
+                },
+                p5: {
+                    tags: ['React 19', 'Leaflet + OSM', 'Gemini AI', 'Held-Karp & 2-Opt TSP'],
+                    code: 'https://github.com/BoraKol/rota-karton',
+                    demo: 'https://rota-karton.vercel.app/',
+                    en: {
+                        eyebrow: '05 · Architecture Case Study',
+                        title: 'RotaKarton',
+                        problem: 'Chat-based AI trip planners frequently invent fake places, hallucinate map coordinates, output inefficient zigzag itineraries, and risk sending personal data from pasted notes to external LLMs.',
+                        arch: 'Two-layer anti-hallucination pipeline (deterministic inputGuard across all 81 provinces + structured JSON schema) verified against OpenStreetMap Nominatim (zero fabricated coordinates), exact Held-Karp Dynamic Programming (≤11 stops) and in-place 2-Opt (12+ stops) TSP route optimization, client-side PII scrubbing (TC ID, phone, email, IBAN, PNR) before AI calls, Open-Meteo weather fed into a deterministic packing engine, and serverless #plan= URL sharing.',
+                        outcome: 'Mathematically optimized, map-verified multi-day itineraries with weather-adapted packing lists, budget charts, and printable A4 PDF trip cards.'
+                    },
+                    tr: {
+                        eyebrow: '05 · Mimari Vaka Analizi',
+                        title: 'RotaKarton',
+                        problem: 'Sohbet tabanlı AI gezi planlayıcıları sıkça var olmayan mekan ve uydurma koordinat üretiyor, verimsiz zikzak rotalar çıkarıyor ve yapıştırılan notlardaki kişisel verileri dış API’lere sızdırabiliyor.',
+                        arch: '81 il için çift katmanlı anti-halüsinasyon hattı (deterministik inputGuard + yapılandırılmış JSON şeması) OpenStreetMap Nominatim doğrulamasıyla birleştirildi; ≤11 durak için tam optimal Held-Karp Dinamik Programlama ve 12+ durak için yerinde 2-Opt TSP rota optimizasyonu, AI çağrısı öncesi tarayıcıda PII temizleme (TC, telefon, IBAN, PNR), Open-Meteo verili kural tabanlı bavul motoru ve sunucusuz #plan= paylaşımı kurgulandı.',
+                        outcome: 'Matematiksel olarak optimize edilmiş, haritada doğrulanmış çok günlük rotalar, hava durumuna uyarlanan bavul listeleri ve tek sayfa A4 PDF gezi kartları.'
+                    }
+                },
+                p6: {
+                    tags: ['LLM', 'FastAPI', 'Streamlit', 'Docker Compose'],
+                    code: 'https://github.com/BoraKol/kariyer_mentoru_ai',
+                    demo: 'https://kariyer-mentoru-ai.streamlit.app',
+                    en: {
+                        eyebrow: '06 · Lab Architecture Note',
+                        title: 'Career Mentor AI',
+                        problem: 'Job applicants need structured, objective gap analysis matching PDF resumes against specific job postings rather than generic advice.',
+                        arch: 'Decoupled two-tier architecture separating a containerized Streamlit UI (Docker Compose) from a Render-hosted FastAPI model API service with Swagger docs and PDF resume extraction.',
+                        outcome: 'Reproducible local-to-cloud containerized LLM evaluation workflow with full Turkish language support.'
+                    },
+                    tr: {
+                        eyebrow: '06 · Lab Mimari Notu',
+                        title: 'Kariyer Mentoru AI',
+                        problem: 'İş arayanlar genel tavsiyeler yerine PDF özgeçmişlerini hedefledikleri iş ilanıyla kıyaslayan yapılandırılmış bir uyumluluk ve eksik analizine ihtiyaç duyuyor.',
+                        arch: 'Docker Compose ile çalışan Streamlit arayüzü, Render üzerinde yayınlanan Swagger belgeli FastAPI model API servisinden ayrıştırılarak iki katmanlı bir mimari kuruldu.',
+                        outcome: 'Tam Türkçe destekli, konteyner tabanlı ve yeniden üretilebilir uçtan uca LLM değerlendirme akışı.'
+                    }
+                }
+            };
+
+            const caseModal = document.getElementById('case-modal');
+            const modalClose = document.getElementById('case-modal-close');
+            let activeCaseKey = null;
+
+            const renderCaseModal = (key) => {
+                const item = caseStudies[key];
+                if (!item || !caseModal) return;
+                activeCaseKey = key;
+                const copy = item[currentLang] || item.en;
+                document.getElementById('case-modal-eyebrow').textContent = copy.eyebrow;
+                document.getElementById('case-modal-title').textContent = copy.title;
+                document.getElementById('case-modal-problem').textContent = copy.problem;
+                document.getElementById('case-modal-arch').textContent = copy.arch;
+                document.getElementById('case-modal-outcome').textContent = copy.outcome;
+                document.getElementById('case-modal-code').href = item.code;
+                document.getElementById('case-modal-demo').href = item.demo;
+                const tagsWrap = document.getElementById('case-modal-tags');
+                if (tagsWrap) {
+                    tagsWrap.innerHTML = item.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+                }
+            };
+
+            document.querySelectorAll('.arch-trigger').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    renderCaseModal(btn.dataset.case);
+                    if (caseModal && typeof caseModal.showModal === 'function') {
+                        caseModal.showModal();
+                    }
+                });
+            });
+
+            modalClose?.addEventListener('click', () => caseModal?.close());
+            caseModal?.addEventListener('click', (e) => {
+                if (e.target === caseModal) caseModal.close();
+            });
+
+            // Re-render open modal if user switches language
+            langButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (caseModal?.open && activeCaseKey) renderCaseModal(activeCaseKey);
+                });
+            });
+
+            // 9. Auto Year
             const yearEl = document.getElementById('year');
             if (yearEl) yearEl.textContent = String(new Date().getFullYear());
         })();
