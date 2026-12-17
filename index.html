@@ -855,16 +855,24 @@
             aspect-ratio: auto;
             height: 100%;
             min-height: 295px;
-            background: #F4F9F7;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 45%, #F8FCFA 0%, #E7F1ED 100%);
         }
 
         .project-card--featured .project-shot img {
             object-fit: contain;
             object-position: center;
+            height: auto;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.16);
         }
 
         .project-card--featured .project-body {
-            padding: 32px;
+            padding: 26px 28px;
             justify-content: center;
         }
 
@@ -889,6 +897,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             padding: 9px 14px;
             border-bottom: 1px solid var(--border);
         }
@@ -896,6 +905,25 @@
         .browser-dots {
             display: flex;
             gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .browser-url {
+            flex: 1;
+            min-width: 0;
+            max-width: 240px;
+            margin: 0 auto;
+            padding: 2px 10px;
+            border-radius: 6px;
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .browser-dots span {
@@ -935,6 +963,7 @@
             overflow: hidden;
             background: var(--bg-subtle);
             text-decoration: none;
+            box-shadow: inset 0 -1px 0 var(--border);
         }
 
         .project-shot img {
@@ -1122,6 +1151,52 @@
             background: var(--surface);
             color: var(--text);
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        dialog.case-modal[open] {
+            animation: modalIn 0.26s var(--ease);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .modal-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-nav-btn:hover {
+            border-color: var(--accent-border);
+            color: var(--text);
+        }
+
+        .modal-step {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
         }
 
         dialog.case-modal::backdrop {
@@ -1674,17 +1749,41 @@
 
             .project-filters {
                 width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+                gap: 4px;
+                padding: 4px;
+            }
+
+            .project-filters::-webkit-scrollbar {
+                display: none;
             }
 
             .filter-btn {
-                flex: 1 1 auto;
+                flex: 1 0 auto;
                 justify-content: center;
-                padding: 8px 10px;
-                font-size: 0.8rem;
+                white-space: nowrap;
+                padding: 7px 9px;
+                font-size: 0.74rem;
+                gap: 5px;
+            }
+
+            .profile-stat {
+                padding: 13px 6px;
             }
 
             .stat-num {
-                font-size: 1.35rem;
+                font-size: 1.25rem;
+            }
+
+            .stat-label {
+                font-size: 0.62rem;
+                white-space: nowrap;
+            }
+
+            .project-card--featured .project-shot {
+                padding: 12px;
             }
 
             .project-grid {
@@ -2357,6 +2456,12 @@
                 <a href="#" id="case-modal-code" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> <span data-i18n="btn.code">Code</span></a>
                 <a href="#" id="case-modal-demo" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><span data-i18n="btn.demo">Live Demo</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
             </div>
+
+            <div class="modal-nav">
+                <button type="button" class="modal-nav-btn" id="case-prev"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="modal.prev">Previous</span></button>
+                <span class="modal-step" id="case-modal-step">1 / 6</span>
+                <button type="button" class="modal-nav-btn" id="case-next"><span data-i18n="modal.next">Next</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
         </div>
     </dialog>
 
@@ -2401,6 +2506,8 @@
                     'modal.problem': 'Problem & Constraint',
                     'modal.arch': 'AI Architecture & Guardrails',
                     'modal.outcome': 'Engineering Outcome',
+                    'modal.prev': 'Previous',
+                    'modal.next': 'Next',
                     'p1.kind': 'Featured · B2B Micro-SaaS',
                     'p1.desc': 'Privacy-first clinic scheduling platform pairing natural-language Turkish booking with strict calendar guardrails and Zero-PII public client links.',
                     'p1.hl1': '<strong>Zero-PII Client Links:</strong> Login-free 10-day availability pages with zero personal data exposure.',
@@ -2500,6 +2607,8 @@
                     'modal.problem': 'Problem & Kısıt',
                     'modal.arch': 'AI Mimarisi & Guardrails',
                     'modal.outcome': 'Mühendislik Çıktısı',
+                    'modal.prev': 'Önceki',
+                    'modal.next': 'Sonraki',
                     'p1.kind': 'Öne Çıkan · B2B Micro-SaaS',
                     'p1.desc': 'Doğal Türkçe randevu asistanını katı takvim kuralları ve kişisel veri sızdırmayan (Zero-PII) 7/24 danışan linkleriyle birleştiren klinik randevu platformu.',
                     'p1.hl1': '<strong>Zero-PII Danışan Linki:</strong> Giriş gerektirmeyen ve kişisel veri sızdırmayan 10 günlük canlı boş saat sayfası.',
@@ -2678,10 +2787,28 @@
                 mobileDrawer.addEventListener('click', (e) => {
                     if (e.target.closest('a')) setMenu(false);
                 });
+                document.addEventListener('click', (e) => {
+                    if (header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
+                });
                 document.addEventListener('keydown', (e) => {
                     if (e.key === 'Escape') setMenu(false);
                 });
             }
+
+            // 3b. Populate real live hostnames inside browser mockups
+            document.querySelectorAll('.project-card').forEach((card) => {
+                const bar = card.querySelector('.browser-bar');
+                const demoLink = card.querySelector('.project-shot');
+                const livePill = bar?.querySelector('.live-pill');
+                if (!bar || !demoLink || !livePill || bar.querySelector('.browser-url')) return;
+                try {
+                    const host = new URL(demoLink.href).hostname.replace(/^www\./, '');
+                    const urlBadge = document.createElement('span');
+                    urlBadge.className = 'browser-url';
+                    urlBadge.textContent = host;
+                    bar.insertBefore(urlBadge, livePill);
+                } catch {}
+            });
 
             // 4. Scroll Reveal
             const revealEls = document.querySelectorAll('.reveal');
@@ -2702,16 +2829,16 @@
                 card.addEventListener('transitionend', () => { card.style.transitionDelay = ''; }, { once: true });
             });
 
-            // 5. Active Navigation Highlighting
+            // 5. Active Navigation Highlighting (clears cleanly when at Hero)
             const navLinks = document.querySelectorAll('#desktop-nav a[href^="#"], #mobile-drawer a[href^="#"]:not(.drawer-cta)');
-            const sectionIds = ['work', 'about', 'education', 'contact'];
+            const sectionIds = ['top', 'work', 'about', 'education', 'contact'];
             const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
             if (sections.length) {
                 const navObserver = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
-                            const id = `#${entry.target.id}`;
-                            navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === id));
+                            const id = entry.target.id === 'top' ? '' : `#${entry.target.id}`;
+                            navLinks.forEach((link) => link.classList.toggle('active', Boolean(id) && link.getAttribute('href') === id));
                         }
                     });
                 }, { rootMargin: '-40% 0px -50% 0px' });
@@ -2892,6 +3019,7 @@
 
             const caseModal = document.getElementById('case-modal');
             const modalClose = document.getElementById('case-modal-close');
+            const caseKeys = Object.keys(caseStudies);
             let activeCaseKey = null;
 
             const renderCaseModal = (key) => {
@@ -2906,10 +3034,19 @@
                 document.getElementById('case-modal-outcome').textContent = copy.outcome;
                 document.getElementById('case-modal-code').href = item.code;
                 document.getElementById('case-modal-demo').href = item.demo;
+                const stepEl = document.getElementById('case-modal-step');
+                if (stepEl) stepEl.textContent = `${caseKeys.indexOf(key) + 1} / ${caseKeys.length}`;
                 const tagsWrap = document.getElementById('case-modal-tags');
                 if (tagsWrap) {
                     tagsWrap.innerHTML = item.tags.map((t) => `<span class="tag">${t}</span>`).join('');
                 }
+            };
+
+            const stepCase = (delta) => {
+                if (!activeCaseKey) return;
+                const idx = caseKeys.indexOf(activeCaseKey);
+                const nextIdx = (idx + delta + caseKeys.length) % caseKeys.length;
+                renderCaseModal(caseKeys[nextIdx]);
             };
 
             document.querySelectorAll('.arch-trigger').forEach((btn) => {
@@ -2919,6 +3056,14 @@
                         caseModal.showModal();
                     }
                 });
+            });
+
+            document.getElementById('case-prev')?.addEventListener('click', () => stepCase(-1));
+            document.getElementById('case-next')?.addEventListener('click', () => stepCase(1));
+            document.addEventListener('keydown', (e) => {
+                if (!caseModal?.open) return;
+                if (e.key === 'ArrowLeft') stepCase(-1);
+                if (e.key === 'ArrowRight') stepCase(1);
             });
 
             modalClose?.addEventListener('click', () => caseModal?.close());
